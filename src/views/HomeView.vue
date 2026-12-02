@@ -200,7 +200,7 @@ const chatOpen = ref(false)
         </div>
 
         <div class="lg:col-span-7">
-          <div class="rounded-[32px] overflow-hidden border border-[#e5e7eb] bg-white shadow-sm aspect-16/10">
+          <div class="rounded-[32px] overflow-hidden border border-[#e5e7eb] bg-black shadow-sm aspect-video">
             <video
               autoplay
               muted
@@ -209,7 +209,7 @@ const chatOpen = ref(false)
               controls
               preload="auto"
               :poster="assetUrl('/images/owner-hero.jpg')"
-              class="w-full h-full object-cover object-center"
+              class="w-full h-full object-contain"
             >
               <source :src="assetUrl('/videos/owner-story.mp4')" type="video/mp4" />
             </video>
@@ -333,7 +333,7 @@ const chatOpen = ref(false)
           </p>
         </div>
 
-        <div class="mt-12 rounded-[32px] overflow-hidden border border-[#e5e7eb] bg-[#f5f5f5]">
+        <div class="mt-12 max-w-5xl mx-auto rounded-[32px] overflow-hidden border border-[#e5e7eb] bg-black shadow-sm aspect-video">
           <video
             autoplay
             muted
@@ -341,7 +341,7 @@ const chatOpen = ref(false)
             playsinline
             controls
             preload="auto"
-            class="w-full max-h-[680px] object-cover"
+            class="w-full h-full object-contain"
           >
             <source :src="assetUrl('/videos/brand-intro.mp4')" type="video/mp4" />
           </video>
