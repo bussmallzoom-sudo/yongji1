@@ -132,50 +132,50 @@ const chatOpen = ref(false)
 </script>
 
 <template>
-  <div class="bg-white text-[#3c3c3c]">
+  <div class="bg-[#fcfbf8] text-[#2b2b29]">
     <!-- 第二層：產品專屬子導覽列 -->
-    <div class="sticky top-14 z-40 bg-white/95 backdrop-blur-md border-b border-[#e5e7eb]">
+    <div class="sticky top-14 z-40 bg-white/95 backdrop-blur-md border-b border-[#e6e2da]">
       <div class="w-full px-4 sm:px-8 lg:px-12 h-14 flex items-center justify-between gap-3">
         <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
-          <a href="#story" class="px-4 py-1.5 rounded-full border border-[#d1d5db] hover:border-[#4a7c59] bg-white text-xs text-[#3c3c3c] whitespace-nowrap transition-colors">
+          <a href="#story" class="px-4 py-1.5 rounded-full border border-[#d1d5db] hover:border-[#3f6a4d] bg-white text-xs text-[#2b2b29] whitespace-nowrap transition-colors">
             怎麼選床
           </a>
-          <a href="#collection" class="px-4 py-1.5 rounded-full border border-[#d1d5db] hover:border-[#4a7c59] bg-white text-xs text-[#3c3c3c] whitespace-nowrap transition-colors">
+          <a href="#collection" class="px-4 py-1.5 rounded-full border border-[#d1d5db] hover:border-[#3f6a4d] bg-white text-xs text-[#2b2b29] whitespace-nowrap transition-colors">
             主力床墊
           </a>
-          <a href="#springs" class="px-4 py-1.5 rounded-full border border-[#d1d5db] hover:border-[#4a7c59] bg-white text-xs text-[#3c3c3c] whitespace-nowrap transition-colors">
+          <a href="#springs" class="px-4 py-1.5 rounded-full border border-[#d1d5db] hover:border-[#3f6a4d] bg-white text-xs text-[#2b2b29] whitespace-nowrap transition-colors">
             睡感介紹
           </a>
-          <a href="#edge" class="px-4 py-1.5 rounded-full border border-[#d1d5db] hover:border-[#4a7c59] bg-white text-xs text-[#3c3c3c] whitespace-nowrap transition-colors">
+          <a href="#edge" class="px-4 py-1.5 rounded-full border border-[#d1d5db] hover:border-[#3f6a4d] bg-white text-xs text-[#2b2b29] whitespace-nowrap transition-colors">
             布萊特側邊封框
           </a>
-          <a href="#faq" class="px-4 py-1.5 rounded-full border border-[#d1d5db] hover:border-[#4a7c59] bg-white text-xs text-[#3c3c3c] whitespace-nowrap transition-colors">
+          <a href="#faq" class="px-4 py-1.5 rounded-full border border-[#d1d5db] hover:border-[#3f6a4d] bg-white text-xs text-[#2b2b29] whitespace-nowrap transition-colors">
             常見問題
           </a>
         </div>
 
         <div class="flex items-center gap-3 shrink-0">
-          <span class="hidden xl:inline text-xs text-[#79726c]">
-            不急著賣你，先陪你選對・<strong class="text-[#3c3c3c] font-medium">永和中正店（{{ STORE_ADDRESS }}）</strong>
+          <span class="hidden xl:inline text-xs text-[#6d6860]">
+            不急著賣你，先陪你選對・<strong class="text-[#2b2b29] font-medium">永和中正店（{{ STORE_ADDRESS }}）</strong>
           </span>
         </div>
       </div>
     </div>
 
-    <!-- Hero 主視覺：獨立左文右影版型（去眠豆腐感，預留右側替換為闆娘本人照片） -->
-    <section class="bg-[#f5f5f5] border-b border-[#e5e7eb]">
+    <!-- Hero 主視覺：左文右影版型 -->
+    <section class="bg-[#f4f2ed] border-b border-[#e6e2da]">
       <div class="w-full px-6 sm:px-12 lg:px-20 py-12 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         <div class="lg:col-span-5 space-y-6">
-          <span class="inline-block px-4 py-1.5 rounded-full bg-[#eef5f0] text-[#4a7c59] text-xs font-bold tracking-wider">
-            永吉床墊｜永和中正店
+          <span class="inline-block px-3.5 py-1 rounded-md bg-[#eef5f0] text-[#3f6a4d] text-xs font-medium tracking-[0.14em] border border-[#3f6a4d]/15">
+            永吉床墊 40 年｜永和中正店
           </span>
 
-          <h1 class="text-4xl sm:text-5xl xl:text-[56px] font-black text-[#3c3c3c] leading-[1.15] tracking-tight">
+          <h1 class="font-editorial text-4xl sm:text-5xl xl:text-[54px] font-bold text-[#2b2b29] leading-[1.2] tracking-tight">
             買床不用懂，<br />
-            <span class="text-[#4a7c59]">問闆娘就對</span>
+            <span class="text-[#3f6a4d]">問闆娘就對</span>
           </h1>
 
-          <p class="text-sm sm:text-base text-[#79726c] leading-relaxed max-w-lg">
+          <p class="text-sm sm:text-base text-[#6d6860] leading-relaxed max-w-lg">
             說說現在睡得不習慣的地方，闆娘陪你縮小範圍，再到店慢慢比較。<br class="hidden sm:inline" />
             不急著賣你，先陪你選對。
           </p>
@@ -185,14 +185,14 @@ const chatOpen = ref(false)
               :href="LINE_URL"
               target="_blank"
               rel="noopener"
-              class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#4a7c59] hover:bg-[#3a6346] text-white text-sm font-bold transition-colors"
+              class="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-[#3f6a4d] hover:bg-[#2f533b] text-white text-sm font-medium transition-colors"
             >
               <MessageCircle class="w-4 h-4" />
               <span>LINE 問闆娘（h668899）</span>
             </a>
             <RouterLink
               to="/stores"
-              class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white border border-[#d1d5db] hover:border-[#4a7c59] text-[#3c3c3c] text-sm font-bold transition-colors"
+              class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white border border-[#e6e2da] hover:border-[#3f6a4d] text-[#2b2b29] text-sm font-medium transition-colors"
             >
               門市位置與營業時間
             </RouterLink>
@@ -200,7 +200,7 @@ const chatOpen = ref(false)
         </div>
 
         <div class="lg:col-span-7">
-          <div class="rounded-[32px] overflow-hidden border border-[#e5e7eb] bg-black shadow-sm aspect-video">
+          <div class="rounded-2xl overflow-hidden border border-[#e6e2da] bg-black shadow-xs aspect-video">
             <video
               autoplay
               muted
@@ -223,7 +223,7 @@ const chatOpen = ref(false)
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <a
           href="#collection"
-          class="inline-block px-10 py-3 rounded-full bg-[#4a7c59] hover:bg-[#3a6346] text-white text-sm sm:text-base font-medium transition-colors"
+          class="inline-block px-10 py-3 rounded-full bg-[#3f6a4d] hover:bg-[#2f533b] text-white text-sm sm:text-base font-medium transition-colors"
         >
           看看門市 9 款床墊
         </a>
@@ -239,8 +239,8 @@ const chatOpen = ref(false)
               <path d="M38 24h8" />
             </svg>
             <div class="space-y-1">
-              <h3 class="text-base sm:text-xl lg:text-[22px] font-bold text-[#3c3c3c] leading-snug">01 軟硬拿不定</h3>
-              <p class="text-xs sm:text-sm text-[#79726c]">從現在的睡感聊起</p>
+              <h3 class="text-base sm:text-xl lg:text-[22px] font-bold text-[#2b2b29] leading-snug">01 軟硬拿不定</h3>
+              <p class="text-xs sm:text-sm text-[#6d6860]">從現在的睡感聊起</p>
             </div>
           </div>
 
@@ -251,8 +251,8 @@ const chatOpen = ref(false)
               <text x="28" y="34" text-anchor="middle" fill="currentColor" stroke="none" font-size="8.5" font-weight="700">COUPLE</text>
             </svg>
             <div class="space-y-1">
-              <h3 class="text-base sm:text-xl lg:text-[22px] font-bold text-[#3c3c3c] leading-snug">02 兩人感受不同</h3>
-              <p class="text-xs sm:text-sm text-[#79726c]">找彼此都舒服的交集</p>
+              <h3 class="text-base sm:text-xl lg:text-[22px] font-bold text-[#2b2b29] leading-snug">02 兩人感受不同</h3>
+              <p class="text-xs sm:text-sm text-[#6d6860]">找彼此都舒服的交集</p>
             </div>
           </div>
 
@@ -264,8 +264,8 @@ const chatOpen = ref(false)
               <text x="28" y="37" text-anchor="middle" fill="currentColor" stroke="none" font-size="6.5" font-weight="700">FAMILY</text>
             </svg>
             <div class="space-y-1">
-              <h3 class="text-base sm:text-xl lg:text-[22px] font-bold text-[#3c3c3c] leading-snug">03 替長輩選床</h3>
-              <p class="text-xs sm:text-sm text-[#79726c]">先整理真正的使用需求</p>
+              <h3 class="text-base sm:text-xl lg:text-[22px] font-bold text-[#2b2b29] leading-snug">03 替長輩選床</h3>
+              <p class="text-xs sm:text-sm text-[#6d6860]">先整理真正的使用需求</p>
             </div>
           </div>
 
@@ -278,8 +278,8 @@ const chatOpen = ref(false)
               <path d="M36 13h5l-4 5h5" />
             </svg>
             <div class="space-y-1">
-              <h3 class="text-base sm:text-xl lg:text-[22px] font-bold text-[#3c3c3c] leading-snug">04 直接到店試躺</h3>
-              <p class="text-xs sm:text-sm text-[#79726c]">先確認展示與時段</p>
+              <h3 class="text-base sm:text-xl lg:text-[22px] font-bold text-[#2b2b29] leading-snug">04 直接到店試躺</h3>
+              <p class="text-xs sm:text-sm text-[#6d6860]">先確認展示與時段</p>
             </div>
           </div>
         </div>
@@ -290,20 +290,20 @@ const chatOpen = ref(false)
     <section id="story" class="scroll-mt-28 py-20 sm:py-28 bg-gradient-to-b from-white via-[#eef5f0] to-white">
       <div class="w-full px-4 sm:px-10 lg:px-16">
         <div class="text-center space-y-3 mb-12 sm:mb-16">
-          <h2 class="text-2xl sm:text-4xl font-black text-[#4a7c59] tracking-wider leading-snug">
+          <h2 class="font-editorial text-2xl sm:text-4xl font-bold text-[#3f6a4d] tracking-wider leading-snug">
             不是先背材質，是先把需求問對
           </h2>
-          <p class="text-sm sm:text-base text-[#3c3c3c]">
+          <p class="text-sm sm:text-base text-[#2b2b29]">
             說說現在睡得不習慣的地方，闆娘陪你縮小範圍，再到店慢慢比較。
           </p>
         </div>
 
-        <div v-reveal class="bg-white rounded-[40px] shadow-sm border border-[#e5e7eb]/60 px-6 py-10 sm:px-16 sm:py-16 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div v-reveal class="bg-white rounded-2xl shadow-sm border border-[#e6e2da]/60 px-6 py-10 sm:px-16 sm:py-16 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div class="lg:col-span-6">
-            <img :src="assetUrl('/images/store-front.jpg')" alt="永吉床墊永和中正店實拍空間" class="w-full aspect-4/3 object-cover rounded-3xl" />
+            <img :src="assetUrl('/images/store-front.jpg')" alt="永吉床墊永和中正店實拍空間" class="w-full aspect-4/3 object-cover rounded-2xl" />
           </div>
 
-          <div class="lg:col-span-6 space-y-6 text-sm sm:text-[15px] text-[#3c3c3c] leading-[1.9] font-normal">
+          <div class="lg:col-span-6 space-y-6 text-sm sm:text-[15px] text-[#2b2b29] leading-[1.9] font-normal">
             <p>
               <strong>「先拿掉不適合的，再留下舒服的。」</strong><br />
               來永吉不用先背一堆材質或硬度名詞，只要把你現在睡得不習慣的地方說出來，我們陪你一步一步縮小範圍。
@@ -312,7 +312,7 @@ const chatOpen = ref(false)
               永吉床墊 40 年，堅持 <strong>誠信、專業、服務</strong>。<br />
               每一張床墊皆以實品試躺體驗為主，不虛標、不誇大。
             </p>
-            <p class="font-bold text-[#4a7c59] text-base">「不急著賣你，先陪你選對。」</p>
+            <p class="font-bold text-[#3f6a4d] text-base">「不急著賣你，先陪你選對。」</p>
             <p>
               材質會解釋、差異會陪你試；真正要留下的，是每天都願意躺回去的感受。<br class="hidden sm:inline" />
               營業時間 11:00～20:00，沒有固定公休，歡迎直接來永和中正店，也可以先透過 LINE（h668899）詢問。
@@ -326,14 +326,14 @@ const chatOpen = ref(false)
     <section class="py-20 sm:py-28 bg-white">
       <div class="w-full px-4 sm:px-10 lg:px-16 text-center">
         <div class="space-y-3">
-          <h2 class="text-2xl sm:text-4xl font-black text-[#4a7c59] tracking-wider">選對床墊，真正開始放鬆</h2>
-          <p class="text-sm sm:text-base text-[#3c3c3c] max-w-3xl mx-auto leading-[1.9]">
+          <h2 class="font-editorial text-2xl sm:text-4xl font-bold text-[#3f6a4d] tracking-wider">選對床墊，真正開始放鬆</h2>
+          <p class="text-sm sm:text-base text-[#2b2b29] max-w-3xl mx-auto leading-[1.9]">
             一天有三分之一的時間在床上度過，一張對的床墊，<br class="hidden sm:inline" />
             不只是支撐身體的地方，更是讓你下班回家好好放鬆的基地。
           </p>
         </div>
 
-        <div class="mt-12 max-w-5xl mx-auto rounded-[32px] overflow-hidden border border-[#e5e7eb] bg-black shadow-sm aspect-video">
+        <div class="mt-12 max-w-5xl mx-auto rounded-2xl overflow-hidden border border-[#e6e2da] bg-black shadow-sm aspect-video">
           <video
             autoplay
             muted
@@ -350,11 +350,11 @@ const chatOpen = ref(false)
     </section>
 
     <!-- SEC 4：門市實拍主力睡感介紹 -->
-    <section id="springs" class="scroll-mt-28 py-20 sm:py-28 bg-white overflow-hidden border-t border-[#f5f5f5]">
+    <section id="springs" class="scroll-mt-28 py-20 sm:py-28 bg-white overflow-hidden border-t border-[#f4f2ed]">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
-        <h2 class="text-3xl sm:text-4xl font-black text-[#4a7c59] tracking-wider">不同睡感，親自躺過最準確</h2>
-        <p class="text-base sm:text-lg font-medium text-[#3c3c3c]">從新款山景、店裡最暢銷的布萊特，到門市 9 款真實展示床。</p>
-        <p class="text-sm sm:text-base text-[#79726c] max-w-3xl mx-auto leading-[1.9]">
+        <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-[#3f6a4d] tracking-wider">不同睡感，親自躺過最準確</h2>
+        <p class="text-base sm:text-lg font-medium text-[#2b2b29]">從新款山景、店裡最暢銷的布萊特，到門市 9 款真實展示床。</p>
+        <p class="text-sm sm:text-base text-[#6d6860] max-w-3xl mx-auto leading-[1.9]">
           每個人身形與睡姿不同，到店裡直接躺過、比較材質與回彈手感，<br class="hidden sm:inline" />
           才是最安心不踩雷的選床方式。
         </p>
@@ -366,29 +366,29 @@ const chatOpen = ref(false)
             v-for="card in springCards"
             :key="card.num"
             :class="card.wide ? 'w-[320px] sm:w-[498px] xl:w-[686px]' : 'w-[240px] sm:w-[300px] xl:w-[386px]'"
-            class="shrink-0 snap-start bg-[#f5f5f5] rounded-[28px] overflow-hidden flex flex-col justify-between"
+            class="shrink-0 snap-start bg-[#f4f2ed] rounded-2xl overflow-hidden flex flex-col justify-between"
           >
             <div class="p-7 sm:p-9 space-y-2">
-              <span class="text-xs font-bold text-[#4a7c59]">{{ card.num }} {{ card.tag }}</span>
-              <h3 class="text-xl sm:text-2xl font-bold text-[#3c3c3c]">{{ card.title }}</h3>
-              <p class="text-xs sm:text-sm text-[#79726c] leading-relaxed">{{ card.desc }}</p>
+              <span class="text-xs font-bold text-[#3f6a4d]">{{ card.num }} {{ card.tag }}</span>
+              <h3 class="text-xl sm:text-2xl font-bold text-[#2b2b29]">{{ card.title }}</h3>
+              <p class="text-xs sm:text-sm text-[#6d6860] leading-relaxed">{{ card.desc }}</p>
             </div>
             <img :src="card.image" :alt="card.title" class="w-full h-56 sm:h-68 object-cover" />
           </div>
         </div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-5 flex justify-end gap-2">
-          <button @click="scrollTrack(springsTrack, -1)" class="w-10 h-10 rounded-full bg-[#f5f5f5] hover:bg-[#e5e6e0] flex items-center justify-center cursor-pointer" aria-label="向左"><ChevronLeft class="w-5 h-5" /></button>
-          <button @click="scrollTrack(springsTrack, 1)" class="w-10 h-10 rounded-full bg-[#f5f5f5] hover:bg-[#e5e6e0] flex items-center justify-center cursor-pointer" aria-label="向右"><ChevronRight class="w-5 h-5" /></button>
+          <button @click="scrollTrack(springsTrack, -1)" class="w-10 h-10 rounded-full bg-[#f4f2ed] hover:bg-[#e5e6e0] flex items-center justify-center cursor-pointer" aria-label="向左"><ChevronLeft class="w-5 h-5" /></button>
+          <button @click="scrollTrack(springsTrack, 1)" class="w-10 h-10 rounded-full bg-[#f4f2ed] hover:bg-[#e5e6e0] flex items-center justify-center cursor-pointer" aria-label="向右"><ChevronRight class="w-5 h-5" /></button>
         </div>
       </div>
     </section>
 
     <!-- SEC 5：闆娘陪你選床三步驟 -->
-    <section class="py-20 sm:py-28 bg-white overflow-hidden border-t border-[#f5f5f5]">
+    <section class="py-20 sm:py-28 bg-white overflow-hidden border-t border-[#f4f2ed]">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
-        <h2 class="text-3xl sm:text-4xl font-black text-[#4a7c59] tracking-wider">闆娘陪你選床三步驟</h2>
-        <p class="text-base sm:text-lg font-medium text-[#3c3c3c]">不必一次看三十張，先把感受說對最重要。</p>
-        <p class="text-sm sm:text-base text-[#79726c] max-w-3xl mx-auto leading-[1.9]">
+        <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-[#3f6a4d] tracking-wider">闆娘陪你選床三步驟</h2>
+        <p class="text-base sm:text-lg font-medium text-[#2b2b29]">不必一次看三十張，先把感受說對最重要。</p>
+        <p class="text-sm sm:text-base text-[#6d6860] max-w-3xl mx-auto leading-[1.9]">
           從現在這張床睡起來哪裡不舒服開始聊起，<br class="hidden sm:inline" />
           把複雜的規格變成你躺上去就能感受的差異。
         </p>
@@ -400,35 +400,35 @@ const chatOpen = ref(false)
             v-for="card in sensesCards"
             :key="card.num"
             :class="card.wide ? 'w-[320px] sm:w-[498px] xl:w-[686px]' : 'w-[240px] sm:w-[300px] xl:w-[386px]'"
-            class="shrink-0 snap-start bg-[#f5f5f5] rounded-[28px] overflow-hidden flex flex-col justify-between"
+            class="shrink-0 snap-start bg-[#f4f2ed] rounded-2xl overflow-hidden flex flex-col justify-between"
           >
             <div class="p-7 sm:p-9 space-y-2">
-              <span class="text-xs font-bold text-[#4a7c59]">{{ card.num }} {{ card.tag }}</span>
-              <h3 class="text-xl sm:text-2xl font-bold text-[#3c3c3c]">{{ card.title }}</h3>
-              <p class="text-xs sm:text-sm text-[#79726c] leading-relaxed">{{ card.desc }}</p>
+              <span class="text-xs font-bold text-[#3f6a4d]">{{ card.num }} {{ card.tag }}</span>
+              <h3 class="text-xl sm:text-2xl font-bold text-[#2b2b29]">{{ card.title }}</h3>
+              <p class="text-xs sm:text-sm text-[#6d6860] leading-relaxed">{{ card.desc }}</p>
             </div>
             <img :src="card.image" :alt="card.title" class="w-full h-56 sm:h-68 object-cover" />
           </div>
         </div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-5 flex justify-end gap-2">
-          <button @click="scrollTrack(sensesTrack, -1)" class="w-10 h-10 rounded-full bg-[#f5f5f5] hover:bg-[#e5e6e0] flex items-center justify-center cursor-pointer" aria-label="向左"><ChevronLeft class="w-5 h-5" /></button>
-          <button @click="scrollTrack(sensesTrack, 1)" class="w-10 h-10 rounded-full bg-[#f5f5f5] hover:bg-[#e5e6e0] flex items-center justify-center cursor-pointer" aria-label="向右"><ChevronRight class="w-5 h-5" /></button>
+          <button @click="scrollTrack(sensesTrack, -1)" class="w-10 h-10 rounded-full bg-[#f4f2ed] hover:bg-[#e5e6e0] flex items-center justify-center cursor-pointer" aria-label="向左"><ChevronLeft class="w-5 h-5" /></button>
+          <button @click="scrollTrack(sensesTrack, 1)" class="w-10 h-10 rounded-full bg-[#f4f2ed] hover:bg-[#e5e6e0] flex items-center justify-center cursor-pointer" aria-label="向右"><ChevronRight class="w-5 h-5" /></button>
         </div>
       </div>
     </section>
 
     <!-- SEC 6：店裡最暢銷「布萊特」專屬側邊加強封框 -->
-    <section id="edge" v-reveal class="scroll-mt-28 py-20 sm:py-28 bg-white border-t border-[#f5f5f5]">
+    <section id="edge" v-reveal class="scroll-mt-28 py-20 sm:py-28 bg-white border-t border-[#f4f2ed]">
       <div class="w-full px-6 sm:px-12 lg:px-20">
         <div class="text-center max-w-2xl mx-auto mb-12 space-y-4">
-          <h2 class="text-3xl sm:text-4xl font-black text-[#4a7c59] tracking-wider">布萊特・側邊加強封框</h2>
-          <p class="text-base sm:text-lg font-medium text-[#3c3c3c]">店裡最暢銷新款，硬式獨立筒＋記憶膠＋馬來西亞乳膠。</p>
-          <p class="text-sm text-[#79726c] leading-relaxed">
+          <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-[#3f6a4d] tracking-wider">布萊特・側邊加強封框</h2>
+          <p class="text-base sm:text-lg font-medium text-[#2b2b29]">店裡最暢銷新款，硬式獨立筒＋記憶膠＋馬來西亞乳膠。</p>
+          <p class="text-sm text-[#6d6860] leading-relaxed">
             只有「布萊特」（13,800）配備側邊加強封框結構，坐在床緣穿鞋或靠邊翻身都依然穩固踏實。
           </p>
         </div>
 
-        <div class="mb-10 rounded-[32px] overflow-hidden border border-[#e5e7eb] bg-[#f5f5f5]">
+        <div class="mb-10 rounded-2xl overflow-hidden border border-[#e6e2da] bg-[#f4f2ed]">
           <img
             :src="assetUrl('/images/bed-bright-04.jpg')"
             alt="布萊特 側邊加強封框實拍"
@@ -437,24 +437,24 @@ const chatOpen = ref(false)
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div class="bg-[#f5f5f5] rounded-[28px] p-8 space-y-3">
-            <span class="text-xs font-bold text-[#4a7c59]">01</span>
-            <h3 class="text-xl font-bold text-[#3c3c3c]">硬式獨立筒</h3>
-            <p class="text-sm text-[#79726c] leading-relaxed">
+          <div class="bg-[#f4f2ed] rounded-2xl p-8 space-y-3">
+            <span class="text-xs font-bold text-[#3f6a4d]">01</span>
+            <h3 class="text-xl font-bold text-[#2b2b29]">硬式獨立筒</h3>
+            <p class="text-sm text-[#6d6860] leading-relaxed">
               支撐紮實穩定，提供日常仰睡與側睡都好翻身的承托感。
             </p>
           </div>
-          <div class="bg-[#f5f5f5] rounded-[28px] p-8 space-y-3">
-            <span class="text-xs font-bold text-[#4a7c59]">02</span>
-            <h3 class="text-xl font-bold text-[#3c3c3c]">記憶膠＋馬來西亞乳膠</h3>
-            <p class="text-sm text-[#79726c] leading-relaxed">
+          <div class="bg-[#f4f2ed] rounded-2xl p-8 space-y-3">
+            <span class="text-xs font-bold text-[#3f6a4d]">02</span>
+            <h3 class="text-xl font-bold text-[#2b2b29]">記憶膠＋馬來西亞乳膠</h3>
+            <p class="text-sm text-[#6d6860] leading-relaxed">
               兼具記憶膠的貼合感與馬來西亞乳膠的彈性，躺起來更舒適服貼。
             </p>
           </div>
-          <div class="bg-[#f5f5f5] rounded-[28px] p-8 space-y-3">
-            <span class="text-xs font-bold text-[#4a7c59]">03</span>
-            <h3 class="text-xl font-bold text-[#3c3c3c]">側邊加強封框</h3>
-            <p class="text-sm text-[#79726c] leading-relaxed">
+          <div class="bg-[#f4f2ed] rounded-2xl p-8 space-y-3">
+            <span class="text-xs font-bold text-[#3f6a4d]">03</span>
+            <h3 class="text-xl font-bold text-[#2b2b29]">側邊加強封框</h3>
+            <p class="text-sm text-[#6d6860] leading-relaxed">
               布萊特專屬的側邊加強封框設計，坐在床緣穿鞋或起身更加穩定安心。
             </p>
           </div>
@@ -463,10 +463,10 @@ const chatOpen = ref(false)
     </section>
 
     <!-- SEC 7：Experience 四張 40px 圓角白卡 -->
-    <section v-reveal class="bg-[#F5F5F5] py-20 sm:py-28">
+    <section v-reveal class="bg-[#f4f2ed] py-20 sm:py-28">
       <div class="w-full px-6 sm:px-12 lg:px-20">
         <div class="text-center mb-10">
-          <h2 class="px-2 text-2xl sm:text-4xl font-black text-[#4a7c59] tracking-wider leading-snug">
+          <h2 class="px-2 font-editorial text-2xl sm:text-4xl font-bold text-[#3f6a4d] tracking-wider leading-snug">
             到永和中正店，實際躺過再決定
           </h2>
         </div>
@@ -476,50 +476,50 @@ const chatOpen = ref(false)
             :href="LINE_URL"
             target="_blank"
             rel="noopener"
-            class="flex items-center gap-x-4 gap-y-3 rounded-[40px] bg-white p-7 md:flex-col md:px-6 md:py-9 md:text-center hover:shadow-md transition-shadow"
+            class="flex items-center gap-x-4 gap-y-3 rounded-2xl bg-white p-7 md:flex-col md:px-6 md:py-9 md:text-center hover:shadow-md transition-shadow"
           >
-            <div class="w-12 h-12 rounded-2xl bg-[#f5f5f5] text-[#4a7c59] flex items-center justify-center shrink-0">
+            <div class="w-12 h-12 rounded-2xl bg-[#f4f2ed] text-[#3f6a4d] flex items-center justify-center shrink-0">
               <MessageCircle class="w-6 h-6" />
             </div>
             <div>
-              <h3 class="text-base sm:text-lg font-bold text-[#3c3c3c]">LINE 問闆娘縮小範圍</h3>
-              <p class="text-xs sm:text-sm text-[#79726c] mt-1">營業時間 11:00～20:00，歡迎直接來店，也可以先 LINE（h668899）詢問。</p>
+              <h3 class="text-base sm:text-lg font-bold text-[#2b2b29]">LINE 問闆娘縮小範圍</h3>
+              <p class="text-xs sm:text-sm text-[#6d6860] mt-1">營業時間 11:00～20:00，歡迎直接來店，也可以先 LINE（h668899）詢問。</p>
             </div>
           </a>
 
           <RouterLink
             to="/stores"
-            class="flex items-center gap-x-4 gap-y-3 rounded-[40px] bg-white p-7 md:flex-col md:px-6 md:py-9 md:text-center hover:shadow-md transition-shadow"
+            class="flex items-center gap-x-4 gap-y-3 rounded-2xl bg-white p-7 md:flex-col md:px-6 md:py-9 md:text-center hover:shadow-md transition-shadow"
           >
-            <div class="w-12 h-12 rounded-2xl bg-[#f5f5f5] text-[#4a7c59] flex items-center justify-center shrink-0">
+            <div class="w-12 h-12 rounded-2xl bg-[#f4f2ed] text-[#3f6a4d] flex items-center justify-center shrink-0">
               <MapPin class="w-6 h-6" />
             </div>
             <div>
-              <h3 class="text-base sm:text-lg font-bold text-[#3c3c3c]">永和中正店體驗</h3>
-              <p class="text-xs sm:text-sm text-[#79726c] mt-1">{{ STORE_ADDRESS }}（{{ STORE_PHONE_DISPLAY }}），歡迎來慢慢比較。</p>
+              <h3 class="text-base sm:text-lg font-bold text-[#2b2b29]">永和中正店體驗</h3>
+              <p class="text-xs sm:text-sm text-[#6d6860] mt-1">{{ STORE_ADDRESS }}（{{ STORE_PHONE_DISPLAY }}），歡迎來慢慢比較。</p>
             </div>
           </RouterLink>
 
           <RouterLink
             to="/about"
-            class="flex items-center gap-x-4 gap-y-3 rounded-[40px] bg-white p-7 md:flex-col md:px-6 md:py-9 md:text-center hover:shadow-md transition-shadow"
+            class="flex items-center gap-x-4 gap-y-3 rounded-2xl bg-white p-7 md:flex-col md:px-6 md:py-9 md:text-center hover:shadow-md transition-shadow"
           >
-            <div class="w-12 h-12 rounded-2xl bg-[#f5f5f5] text-[#4a7c59] flex items-center justify-center shrink-0">
+            <div class="w-12 h-12 rounded-2xl bg-[#f4f2ed] text-[#3f6a4d] flex items-center justify-center shrink-0">
               <HeartHandshake class="w-6 h-6" />
             </div>
             <div>
-              <h3 class="text-base sm:text-lg font-bold text-[#3c3c3c]">誠信・專業・服務</h3>
-              <p class="text-xs sm:text-sm text-[#79726c] mt-1">不先背材質名詞，先把你的真實睡眠需求問對。</p>
+              <h3 class="text-base sm:text-lg font-bold text-[#2b2b29]">誠信・專業・服務</h3>
+              <p class="text-xs sm:text-sm text-[#6d6860] mt-1">不先背材質名詞，先把你的真實睡眠需求問對。</p>
             </div>
           </RouterLink>
 
-          <div class="flex items-center gap-x-4 gap-y-3 rounded-[40px] bg-white p-7 md:flex-col md:px-6 md:py-9 md:text-center">
-            <div class="w-12 h-12 rounded-2xl bg-[#f5f5f5] text-[#4a7c59] flex items-center justify-center shrink-0">
+          <div class="flex items-center gap-x-4 gap-y-3 rounded-2xl bg-white p-7 md:flex-col md:px-6 md:py-9 md:text-center">
+            <div class="w-12 h-12 rounded-2xl bg-[#f4f2ed] text-[#3f6a4d] flex items-center justify-center shrink-0">
               <Tag class="w-6 h-6" />
             </div>
             <div>
-              <h3 class="text-base sm:text-lg font-bold text-[#3c3c3c]">門市與 LINE 報價</h3>
-              <p class="text-xs sm:text-sm text-[#79726c] mt-1">不同尺寸與床款條件請以門市及 LINE 當期報價為準。</p>
+              <h3 class="text-base sm:text-lg font-bold text-[#2b2b29]">門市與 LINE 報價</h3>
+              <p class="text-xs sm:text-sm text-[#6d6860] mt-1">不同尺寸與床款條件請以門市及 LINE 當期報價為準。</p>
             </div>
           </div>
         </div>
@@ -530,22 +530,22 @@ const chatOpen = ref(false)
     <section id="pricing" v-reveal class="py-20 sm:py-28 bg-white">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center space-y-2 mb-12">
-          <h2 class="text-3xl sm:text-4xl font-black text-[#4a7c59] tracking-wider">門市實拍主力款・價格透明</h2>
-          <p class="text-sm sm:text-base text-[#79726c]">直接切換山景、布萊特、龍品看實拍與價格，其他尺寸歡迎 LINE 問闆娘</p>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-[#3f6a4d] tracking-wider">門市實拍主力款・價格透明</h2>
+          <p class="text-sm sm:text-base text-[#6d6860]">直接切換山景、布萊特、龍品看實拍與價格，其他尺寸歡迎 LINE 問闆娘</p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center bg-[#f5f5f5] rounded-[36px] p-6 sm:p-10">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center bg-[#f4f2ed] rounded-2xl p-6 sm:p-10">
           <div class="md:col-span-6">
-            <img :src="selectedFeatured.images[0]" :alt="selectedFeatured.name" class="w-full aspect-4/3 object-cover rounded-3xl bg-white" />
+            <img :src="selectedFeatured.images[0]" :alt="selectedFeatured.name" class="w-full aspect-4/3 object-cover rounded-2xl bg-white" />
           </div>
 
           <div class="md:col-span-6 space-y-6">
             <div>
-              <span v-if="selectedFeatured.badge" class="inline-block px-3 py-1 rounded-full bg-[#eef5f0] text-[#4a7c59] text-xs font-bold mb-2">
+              <span v-if="selectedFeatured.badge" class="inline-block px-3 py-1 rounded-full bg-[#eef5f0] text-[#3f6a4d] text-xs font-bold mb-2">
                 {{ selectedFeatured.badge }}
               </span>
-              <h3 class="text-2xl font-black text-[#3c3c3c]">{{ selectedFeatured.name }}</h3>
-              <p class="text-xs sm:text-sm text-[#79726c] mt-1">{{ selectedFeatured.subtitle }}</p>
+              <h3 class="font-editorial text-2xl font-bold text-[#2b2b29]">{{ selectedFeatured.name }}</h3>
+              <p class="text-xs sm:text-sm text-[#6d6860] mt-1">{{ selectedFeatured.subtitle }}</p>
             </div>
 
             <div class="grid grid-cols-3 gap-2.5">
@@ -554,34 +554,34 @@ const chatOpen = ref(false)
                 :key="item.id"
                 @click="selectedFeatured = item"
                 class="p-3 rounded-2xl border text-left transition-all cursor-pointer"
-                :class="selectedFeatured.id === item.id ? 'bg-white border-[#4a7c59] ring-2 ring-[#4a7c59]/30' : 'bg-white/60 border-transparent hover:bg-white'"
+                :class="selectedFeatured.id === item.id ? 'bg-white border-[#3f6a4d] ring-2 ring-[#4a7c59]/30' : 'bg-white/60 border-transparent hover:bg-white'"
               >
-                <div class="text-xs font-bold text-[#3c3c3c]">{{ item.name }}</div>
-                <div class="text-[11px] text-[#4a7c59] font-bold mt-0.5">{{ formatNTD(item.price) }}</div>
+                <div class="text-xs font-bold text-[#2b2b29]">{{ item.name }}</div>
+                <div class="text-[11px] text-[#3f6a4d] font-bold mt-0.5">{{ formatNTD(item.price) }}</div>
               </button>
             </div>
 
-            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#e5e7eb]">
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#e6e2da]">
               <div>
-                <span class="text-xs text-[#79726c] block">門市展示價格</span>
-                <span class="text-xl sm:text-2xl font-black text-[#4a7c59]">{{ formatNTD(selectedFeatured.price) }}</span>
+                <span class="text-xs text-[#6d6860] block">門市展示價格</span>
+                <span class="text-xl sm:font-editorial text-2xl font-bold text-[#3f6a4d]">{{ formatNTD(selectedFeatured.price) }}</span>
               </div>
 
               <a
                 :href="LINE_URL"
                 target="_blank"
                 rel="noopener"
-                class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#4a7c59] hover:bg-[#3a6346] text-white text-sm font-bold transition-colors"
+                class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#3f6a4d] hover:bg-[#2f533b] text-white text-sm font-bold transition-colors"
               >
                 <MessageCircle class="w-4 h-4" />
                 <span>LINE 詢問報價</span>
               </a>
             </div>
 
-            <div class="flex flex-wrap gap-4 text-xs text-[#79726c]">
-              <span class="inline-flex items-center gap-1"><Check class="w-3.5 h-3.5 text-[#4a7c59]" /> 永和中正店現場試躺</span>
-              <span class="inline-flex items-center gap-1"><Check class="w-3.5 h-3.5 text-[#4a7c59]" /> 闆娘一對一協助選床</span>
-              <RouterLink :to="`/product/${selectedFeatured.slug}`" class="text-[#4a7c59] hover:underline font-medium">
+            <div class="flex flex-wrap gap-4 text-xs text-[#6d6860]">
+              <span class="inline-flex items-center gap-1"><Check class="w-3.5 h-3.5 text-[#3f6a4d]" /> 永和中正店現場試躺</span>
+              <span class="inline-flex items-center gap-1"><Check class="w-3.5 h-3.5 text-[#3f6a4d]" /> 闆娘一對一協助選床</span>
+              <RouterLink :to="`/product/${selectedFeatured.slug}`" class="text-[#3f6a4d] hover:underline font-medium">
                 查看 {{ selectedFeatured.name }} 介紹 ›
               </RouterLink>
             </div>
@@ -591,16 +591,16 @@ const chatOpen = ref(false)
     </section>
 
     <!-- SEC 8：Collection 門市 9 款展示床款 -->
-    <section id="collection" class="scroll-mt-28 py-16 sm:py-24 bg-[#F5F5F5]">
+    <section id="collection" class="scroll-mt-28 py-16 sm:py-24 bg-[#f4f2ed]">
       <div class="w-full px-6 sm:px-12 lg:px-20">
         <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
-          <h2 class="px-2 text-2xl sm:text-4xl font-black text-[#4a7c59] tracking-wider leading-snug">
+          <h2 class="px-2 font-editorial text-2xl sm:text-4xl font-bold text-[#3f6a4d] tracking-wider leading-snug">
             門市 9 款真實展示床款
           </h2>
-          <p class="text-xs sm:text-sm text-[#79726c]">
+          <p class="text-xs sm:text-sm text-[#6d6860]">
             營業時間 11:00～20:00，沒有固定公休，歡迎直接來店試躺比較，也可以先 LINE（h668899）詢問
           </p>
-          <RouterLink to="/shop" class="inline-block px-6 py-2 rounded-full bg-[#4a7c59] hover:bg-[#3a6346] text-white text-xs font-bold transition-colors">
+          <RouterLink to="/shop" class="inline-block px-6 py-2 rounded-full bg-[#3f6a4d] hover:bg-[#2f533b] text-white text-xs font-bold transition-colors">
             瀏覽全部 9 款床墊
           </RouterLink>
         </div>
@@ -609,19 +609,19 @@ const chatOpen = ref(false)
           <div
             v-for="item in shortlistProducts"
             :key="item.id"
-            class="group bg-white rounded-[28px] overflow-hidden border border-[#e5e7eb] hover:shadow-lg transition-all flex flex-col justify-between"
+            class="group bg-white rounded-2xl overflow-hidden border border-[#e6e2da] hover:shadow-lg transition-all flex flex-col justify-between"
           >
             <RouterLink :to="`/product/${item.slug}`" class="block">
-              <div class="aspect-4/3 overflow-hidden bg-[#f5f5f5]">
+              <div class="aspect-4/3 overflow-hidden bg-[#f4f2ed]">
                 <img :src="item.images[0]" :alt="item.name" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
               </div>
               <div class="p-6 pb-3 space-y-2">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="text-xs font-bold text-[#4a7c59]">{{ item.badge || item.firmness }}</span>
-                  <span class="text-sm font-black text-[#4a7c59]">{{ formatNTD(item.price) }}</span>
+                  <span class="text-xs font-bold text-[#3f6a4d]">{{ item.badge || item.firmness }}</span>
+                  <span class="text-sm font-bold text-[#3f6a4d]">{{ formatNTD(item.price) }}</span>
                 </div>
-                <h3 class="text-lg font-bold text-[#3c3c3c] group-hover:text-[#4a7c59] transition-colors">{{ item.name }}</h3>
-                <p class="text-xs text-[#79726c] line-clamp-2">{{ item.subtitle }}</p>
+                <h3 class="text-lg font-bold text-[#2b2b29] group-hover:text-[#3f6a4d] transition-colors">{{ item.name }}</h3>
+                <p class="text-xs text-[#6d6860] line-clamp-2">{{ item.subtitle }}</p>
               </div>
             </RouterLink>
             <div class="px-6 pb-6 pt-2 flex items-center gap-2">
@@ -629,13 +629,13 @@ const chatOpen = ref(false)
                 :href="LINE_URL"
                 target="_blank"
                 rel="noopener"
-                class="px-4 py-2 rounded-full border border-[#d1d5db] hover:border-[#4a7c59] text-xs font-bold text-[#3c3c3c] hover:text-[#4a7c59] transition-colors"
+                class="px-4 py-2 rounded-full border border-[#d1d5db] hover:border-[#3f6a4d] text-xs font-bold text-[#2b2b29] hover:text-[#3f6a4d] transition-colors"
               >
                 LINE 問這張床
               </a>
               <RouterLink
                 :to="`/product/${item.slug}`"
-                class="px-4 py-2 rounded-full bg-[#f5f5f5] hover:bg-[#eef5f0] text-xs font-medium text-[#79726c] hover:text-[#4a7c59] transition-colors"
+                class="px-4 py-2 rounded-full bg-[#f4f2ed] hover:bg-[#eef5f0] text-xs font-medium text-[#6d6860] hover:text-[#3f6a4d] transition-colors"
               >
                 看介紹
               </RouterLink>
@@ -649,7 +649,7 @@ const chatOpen = ref(false)
     <section id="faq" class="scroll-mt-28 py-20 sm:py-28 bg-white">
       <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-8">
-          <h2 class="text-3xl sm:text-4xl font-black text-[#4a7c59] tracking-wider">還沒到店前，你可能會先問</h2>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-[#3f6a4d] tracking-wider">還沒到店前，你可能會先問</h2>
         </div>
 
         <div class="flex flex-wrap justify-center gap-2 mb-10">
@@ -658,7 +658,7 @@ const chatOpen = ref(false)
             :key="tab"
             @click="activeFaqTab = tab"
             class="px-5 py-2 rounded-full text-xs sm:text-sm font-medium transition-colors cursor-pointer"
-            :class="activeFaqTab === tab ? 'bg-[#4a7c59] text-white' : 'bg-[#f5f5f5] text-[#79726c] hover:text-[#3c3c3c]'"
+            :class="activeFaqTab === tab ? 'bg-[#3f6a4d] text-white' : 'bg-[#f4f2ed] text-[#6d6860] hover:text-[#2b2b29]'"
           >
             {{ tab }}
           </button>
@@ -668,10 +668,10 @@ const chatOpen = ref(false)
           <div
             v-for="item in faqMap[activeFaqTab]"
             :key="item.q"
-            class="bg-[#f5f5f5] rounded-[24px] p-6 sm:p-7 space-y-2.5"
+            class="bg-[#f4f2ed] rounded-[24px] p-6 sm:p-7 space-y-2.5"
           >
-            <h3 class="text-sm sm:text-base font-bold text-[#3c3c3c]">{{ item.q }}</h3>
-            <p class="text-xs sm:text-sm text-[#79726c] leading-relaxed whitespace-pre-line">{{ item.a }}</p>
+            <h3 class="text-sm sm:text-base font-bold text-[#2b2b29]">{{ item.q }}</h3>
+            <p class="text-xs sm:text-sm text-[#6d6860] leading-relaxed whitespace-pre-line">{{ item.a }}</p>
           </div>
         </div>
       </div>
@@ -680,8 +680,8 @@ const chatOpen = ref(false)
     <!-- 不用先做功課，問闆娘就好 -->
     <section class="py-16 sm:py-20 bg-[#eef5f0]">
       <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5">
-        <h2 class="text-2xl sm:text-4xl font-black text-[#3c3c3c]">不用先做功課，問闆娘就好</h2>
-        <p class="text-sm sm:text-base text-[#79726c] leading-relaxed">
+        <h2 class="font-editorial text-2xl sm:text-4xl font-bold text-[#2b2b29]">不用先做功課，問闆娘就好</h2>
+        <p class="text-sm sm:text-base text-[#6d6860] leading-relaxed">
           從「現在這張床睡起來……」開始就可以。<br class="hidden sm:inline" />
           說說你在意的睡感，闆娘幫你縮小範圍再預約到店試躺。
         </p>
@@ -690,13 +690,13 @@ const chatOpen = ref(false)
             :href="LINE_URL"
             target="_blank"
             rel="noopener"
-            class="px-8 py-3 rounded-full bg-[#4a7c59] hover:bg-[#3a6346] text-white text-sm font-bold transition-colors"
+            class="px-8 py-3 rounded-full bg-[#3f6a4d] hover:bg-[#2f533b] text-white text-sm font-bold transition-colors"
           >
             LINE 問闆娘（h668899）
           </a>
           <RouterLink
             to="/stores"
-            class="px-8 py-3 rounded-full bg-white border border-[#d1d5db] hover:border-[#4a7c59] text-[#3c3c3c] text-sm font-bold transition-colors"
+            class="px-8 py-3 rounded-full bg-white border border-[#d1d5db] hover:border-[#3f6a4d] text-[#2b2b29] text-sm font-bold transition-colors"
           >
             查看永和中正店位置
           </RouterLink>
@@ -706,12 +706,12 @@ const chatOpen = ref(false)
 
     <!-- 右下角森綠圓形浮動諮詢氣泡 -->
     <div class="fixed bottom-5 right-5 z-40">
-      <div v-if="chatOpen" class="mb-3 w-72 bg-white rounded-2xl shadow-2xl border border-[#e5e7eb] p-4 space-y-3">
+      <div v-if="chatOpen" class="mb-3 w-72 bg-white rounded-2xl shadow-2xl border border-[#e6e2da] p-4 space-y-3">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-bold text-[#3c3c3c]">LINE 問闆娘｜ID：h668899</span>
-          <button @click="chatOpen = false" class="text-[#79726c] hover:text-[#3c3c3c] cursor-pointer"><X class="w-4 h-4" /></button>
+          <span class="text-xs font-bold text-[#2b2b29]">LINE 問闆娘｜ID：h668899</span>
+          <button @click="chatOpen = false" class="text-[#6d6860] hover:text-[#2b2b29] cursor-pointer"><X class="w-4 h-4" /></button>
         </div>
-        <p class="text-xs text-[#79726c] leading-relaxed">
+        <p class="text-xs text-[#6d6860] leading-relaxed">
           從現在這張床睡起來哪裡不習慣開始就可以！闆娘幫你先縮小範圍，再預約到永和中正店（{{ STORE_ADDRESS }}）慢慢躺。
         </p>
         <div class="flex gap-2">
@@ -719,11 +719,11 @@ const chatOpen = ref(false)
             :href="LINE_URL"
             target="_blank"
             rel="noopener"
-            class="flex-1 text-center py-1.5 rounded-full bg-[#4a7c59] text-white text-xs font-medium"
+            class="flex-1 text-center py-1.5 rounded-full bg-[#3f6a4d] text-white text-xs font-medium"
           >
             LINE 問闆娘
           </a>
-          <RouterLink to="/stores" @click="chatOpen = false" class="flex-1 text-center py-1.5 rounded-full bg-[#f5f5f5] hover:bg-[#e5e6e0] text-xs font-medium text-[#3c3c3c]">
+          <RouterLink to="/stores" @click="chatOpen = false" class="flex-1 text-center py-1.5 rounded-full bg-[#f4f2ed] hover:bg-[#e5e6e0] text-xs font-medium text-[#2b2b29]">
             門市導覽
           </RouterLink>
         </div>
@@ -731,7 +731,7 @@ const chatOpen = ref(false)
 
       <button
         @click="chatOpen = !chatOpen"
-        class="w-12 h-12 rounded-full bg-[#4a7c59] hover:bg-[#3a6346] text-white shadow-lg flex items-center justify-center transition-transform hover:scale-105 cursor-pointer ml-auto"
+        class="w-12 h-12 rounded-full bg-[#3f6a4d] hover:bg-[#2f533b] text-white shadow-lg flex items-center justify-center transition-transform hover:scale-105 cursor-pointer ml-auto"
         aria-label="LINE 問闆娘"
       >
         <MessageCircle class="w-6 h-6" />

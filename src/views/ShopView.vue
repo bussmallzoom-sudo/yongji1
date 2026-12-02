@@ -4,11 +4,11 @@ import ProductCard from '../components/ProductCard.vue'
 </script>
 
 <template>
-  <div class="w-full px-6 sm:px-12 lg:px-20 py-12 bg-white">
-    <div class="bg-[#f5f5f5] rounded-3xl p-8 sm:p-10 mb-10 border border-[#e5e7eb]">
-      <span class="text-xs font-bold tracking-widest text-[#4a7c59]">YGBED SHOWROOM</span>
-      <h1 class="text-3xl sm:text-4xl font-black text-[#3c3c3c] mt-1">永吉床墊・門市 9 款展示床款</h1>
-      <p class="text-sm text-[#79726c] mt-2">
+  <div class="w-full px-6 sm:px-12 lg:px-20 py-12 bg-[#fcfbf8]">
+    <div class="bg-[#f4f2ed] rounded-2xl p-8 sm:p-10 mb-10 border border-[#e6e2da]">
+      <span class="text-xs font-medium tracking-[0.2em] text-[#3f6a4d]">永吉床墊 40 年</span>
+      <h1 class="font-editorial text-3xl sm:text-4xl font-bold text-[#2b2b29] mt-2">門市 9 款展示床款</h1>
+      <p class="text-sm text-[#6d6860] mt-2 leading-relaxed">
         營業時間 11:00～20:00，沒有固定公休，歡迎直接來永和中正店試躺比較，也可以先透過 LINE（h668899）詢問闆娘。
       </p>
     </div>

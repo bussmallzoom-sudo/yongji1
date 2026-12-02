@@ -50,55 +50,55 @@ const fitList = [
 
 <template>
   <!-- 山景專屬質感銷售長頁（接在基本產品頁下方） -->
-  <div class="mt-20 pt-16 border-t border-[#e5e7eb] space-y-20">
+  <div class="mt-20 pt-16 border-t border-[#e6e2da] space-y-20">
     <!-- 1. 情境大圖與理念開場 -->
     <section class="space-y-8">
       <div class="text-center max-w-2xl mx-auto space-y-3">
-        <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#eef5f0] text-[#4a7c59] text-xs font-bold tracking-wider">
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-md bg-[#eef5f0] text-[#3f6a4d] text-xs font-medium tracking-[0.12em]">
           <Sparkles class="w-3.5 h-3.5" />
           <span>門市新款・山景深度介紹</span>
         </span>
-        <h2 class="text-2xl sm:text-4xl font-black text-[#3c3c3c] leading-snug">
+        <h2 class="font-editorial text-2xl sm:text-4xl font-bold text-[#2b2b29] leading-snug">
           硬式支撐遇見雙重舒壓層，<br class="hidden sm:inline" />
           把「山景」放進每天的休息日常
         </h2>
-        <p class="text-sm sm:text-base text-[#79726c] leading-relaxed">
+        <p class="text-sm sm:text-base text-[#6d6860] leading-relaxed">
           硬式獨立筒打底，上層結合日本進口記憶膠與比利時乳膠，再覆以調溫面布。歡迎直接來永和中正店躺過再決定。
         </p>
       </div>
 
       <!-- 居家臥室情境圖（保留原床花紋與布標，清楚標註「情境示意」） -->
-      <div class="relative rounded-[32px] overflow-hidden border border-[#e5e7eb] bg-[#f5f5f5] shadow-sm">
+      <div class="relative rounded-2xl overflow-hidden border border-[#e6e2da] bg-[#f4f2ed]">
         <img
           :src="assetUrl('/images/shanjing-scene.jpg')"
           alt="山景床墊居家臥室情境示意（保留原床DYNATEMP調溫面布花紋）"
           class="w-full max-h-[620px] object-cover"
         />
-        <span class="absolute top-4 right-4 px-3.5 py-1.5 rounded-full bg-black/60 backdrop-blur-xs text-white text-xs font-medium tracking-wide">
+        <span class="absolute top-4 right-4 px-3 py-1 rounded-md bg-[#2b2b29]/75 backdrop-blur-xs text-white text-xs font-medium tracking-wide">
           情境示意（床墊本體保留門市實拍花紋與布標）
         </span>
       </div>
     </section>
 
     <!-- 2. 三大核心配置圖文交錯展示 -->
-    <section class="space-y-12">
+    <section class="space-y-10">
       <div class="text-center max-w-xl mx-auto space-y-2">
-        <span class="text-xs font-bold tracking-widest text-[#4a7c59] uppercase">SPECIFICATIONS</span>
-        <h3 class="text-2xl sm:text-3xl font-black text-[#3c3c3c]">看得到的實拍細節與層次</h3>
+        <span class="text-xs font-medium tracking-[0.2em] text-[#3f6a4d]">床款結構細節</span>
+        <h3 class="font-editorial text-2xl sm:text-3xl font-bold text-[#2b2b29]">看得到的實拍細節與層次</h3>
       </div>
 
-      <div class="space-y-10">
+      <div class="space-y-8">
         <div
           v-for="block in featureBlocks"
           :key="block.num"
-          class="bg-[#f8f9f7] rounded-[32px] border border-[#e5e7eb]/80 overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center"
+          class="bg-[#f4f2ed]/70 rounded-2xl border border-[#e6e2da] overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center"
         >
           <div
-            class="lg:col-span-6 relative aspect-4/3 bg-[#f5f5f5]"
+            class="lg:col-span-6 relative aspect-4/3 bg-[#f4f2ed]"
             :class="{ 'lg:order-2': block.reverse }"
           >
             <img :src="block.image" :alt="block.title" class="w-full h-full object-cover" />
-            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/95 text-[#4a7c59] text-xs font-bold shadow-xs">
+            <span class="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-md bg-white/95 text-[#3f6a4d] text-[11px] font-bold border border-[#e6e2da]/80">
               {{ block.badge }}
             </span>
           </div>
@@ -107,42 +107,42 @@ const fitList = [
             class="lg:col-span-6 p-8 sm:p-12 space-y-4"
             :class="{ 'lg:order-1': block.reverse }"
           >
-            <div class="inline-flex items-center gap-2 text-xs font-bold text-[#4a7c59]">
-              <span class="px-2.5 py-1 rounded-full bg-[#eef5f0]">{{ block.num }}</span>
+            <div class="inline-flex items-center gap-2 text-xs font-medium text-[#3f6a4d]">
+              <span class="px-2 py-0.5 rounded-md bg-[#eef5f0] font-bold">{{ block.num }}</span>
               <span>{{ block.tag }}</span>
             </div>
-            <h4 class="text-xl sm:text-2xl font-black text-[#3c3c3c]">{{ block.title }}</h4>
-            <p class="text-sm sm:text-base text-[#79726c] leading-relaxed">{{ block.desc }}</p>
+            <h4 class="font-editorial text-xl sm:text-2xl font-bold text-[#2b2b29]">{{ block.title }}</h4>
+            <p class="text-sm sm:text-base text-[#6d6860] leading-relaxed">{{ block.desc }}</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- 3. 誰適合來店試躺「山景」 -->
-    <section class="bg-[#eef5f0]/70 rounded-[36px] p-8 sm:p-12 border border-[#4a7c59]/15">
+    <section class="bg-[#f4f2ed] rounded-2xl p-8 sm:p-12 border border-[#e6e2da]">
       <div class="max-w-3xl mx-auto space-y-6">
         <div class="space-y-2 text-center">
-          <span class="text-xs font-bold tracking-widest text-[#4a7c59]">TRY IT IN STORE</span>
-          <h3 class="text-2xl sm:text-3xl font-black text-[#3c3c3c]">這幾種需求，很適合來試躺山景</h3>
+          <span class="text-xs font-medium tracking-[0.2em] text-[#3f6a4d]">適合這樣的你</span>
+          <h3 class="font-editorial text-2xl sm:text-3xl font-bold text-[#2b2b29]">這幾種需求，很適合來試躺山景</h3>
         </div>
 
         <div class="space-y-3">
           <div
             v-for="(item, idx) in fitList"
             :key="idx"
-            class="flex items-start gap-3 bg-white rounded-2xl p-4 sm:p-5 border border-[#e5e7eb]"
+            class="flex items-start gap-3 bg-white rounded-xl p-4 sm:p-5 border border-[#e6e2da]"
           >
-            <span class="w-6 h-6 rounded-full bg-[#4a7c59] text-white flex items-center justify-center shrink-0 mt-0.5">
-              <Check class="w-3.5 h-3.5" />
+            <span class="w-5 h-5 rounded-full bg-[#3f6a4d] text-white flex items-center justify-center shrink-0 mt-0.5">
+              <Check class="w-3 h-3" />
             </span>
-            <span class="text-sm sm:text-base text-[#3c3c3c] font-medium leading-relaxed">{{ item }}</span>
+            <span class="text-sm sm:text-base text-[#2b2b29] font-medium leading-relaxed">{{ item }}</span>
           </div>
         </div>
       </div>
     </section>
 
     <!-- 4. 價格、LINE 問闆娘與來店試躺資訊卡 -->
-    <section class="bg-[#3c3c3c] text-white rounded-[36px] p-8 sm:p-12 overflow-hidden">
+    <section class="bg-[#2b2b29] text-white rounded-2xl p-8 sm:p-12 overflow-hidden">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div class="lg:col-span-7 space-y-5">
           <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#4a7c59] text-white text-xs font-bold">
