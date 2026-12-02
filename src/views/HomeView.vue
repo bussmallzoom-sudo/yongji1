@@ -201,11 +201,18 @@ const chatOpen = ref(false)
 
         <div class="lg:col-span-7">
           <div class="rounded-[32px] overflow-hidden border border-[#e5e7eb] bg-white shadow-sm aspect-16/10">
-            <img
-              :src="assetUrl('/images/owner-hero.jpg')"
-              alt="永吉床墊老闆娘於永和中正店歡迎您親自試躺"
+            <video
+              autoplay
+              muted
+              loop
+              playsinline
+              controls
+              preload="auto"
+              :poster="assetUrl('/images/owner-hero.jpg')"
               class="w-full h-full object-cover object-center"
-            />
+            >
+              <source :src="assetUrl('/videos/owner-story.mp4')" type="video/mp4" />
+            </video>
           </div>
         </div>
       </div>
