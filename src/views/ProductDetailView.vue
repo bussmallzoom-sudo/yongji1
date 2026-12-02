@@ -10,6 +10,7 @@ import {
 } from 'lucide-vue-next'
 import { PRODUCTS, LINE_URL, formatNTD } from '../data/products'
 import ProductCard from '../components/ProductCard.vue'
+import ShanJingShowcase from '../components/ShanJingShowcase.vue'
 
 const route = useRoute()
 
@@ -177,6 +178,9 @@ const relatedProducts = computed(() =>
         </div>
       </div>
     </section>
+
+    <!-- 新款「山景」專屬質感銷售長頁 -->
+    <ShanJingShowcase v-if="product.slug === 'shan-jing'" />
 
     <section class="mt-16">
       <h2 class="text-xl font-black text-[#3c3c3c] mb-6">其他展示床款</h2>
