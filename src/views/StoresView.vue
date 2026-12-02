@@ -58,21 +58,21 @@ import { LINE_URL, STORE_MAP_URL, STORE_PHONE_TEL, STORES } from '../data/produc
             </div>
           </div>
 
-          <div class="flex flex-wrap gap-2.5">
+          <div class="flex flex-col sm:flex-row gap-2.5">
             <a
               :href="LINE_URL"
               target="_blank"
               rel="noopener"
-              class="flex-1 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-full bg-[#3f6a4d] hover:bg-[#2f533b] text-white text-sm font-bold transition-colors"
+              class="flex-1 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#3f6a4d] hover:bg-[#2f533b] text-white text-sm font-medium transition-colors whitespace-nowrap"
             >
-              <MessageCircle class="w-4 h-4" />
-              <span>LINE 詢問／預約（h668899）</span>
+              <MessageCircle class="w-4 h-4 shrink-0" />
+              <span>LINE 詢問（h668899）</span>
             </a>
             <a
               :href="STORE_MAP_URL"
               target="_blank"
               rel="noopener"
-              class="py-3 px-5 rounded-full bg-[#f4f2ed] hover:bg-[#e5e6e0] text-[#2b2b29] text-sm font-bold transition-colors"
+              class="inline-flex items-center justify-center py-3 px-5 rounded-xl bg-[#f4f2ed] hover:bg-[#e8e5dd] border border-[#e6e2da] text-[#2b2b29] text-sm font-medium transition-colors whitespace-nowrap"
             >
               Google 地圖
             </a>
