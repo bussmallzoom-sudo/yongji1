@@ -1,7 +1,7 @@
 <script setup>
 import { RouterLink } from 'vue-router'
 import { MessageCircle, ShieldCheck, HeartHandshake, ArrowRight } from 'lucide-vue-next'
-import { LINE_URL } from '../data/products'
+import { LINE_URL, assetUrl } from '../data/products'
 </script>
 
 <template>
@@ -17,6 +17,23 @@ import { LINE_URL } from '../data/products'
       <p class="text-sm sm:text-base text-[#79726c] leading-relaxed">
         永吉床墊 40 年，以「誠信、專業、服務」為核心價值。我們不急著推銷，而是陪你從現在睡得不習慣的地方聊起，縮小範圍再到店慢慢比較；材質會解釋、差異會陪你試，真正要留下的，是每天都願意躺回去的感受。
       </p>
+    </section>
+
+    <!-- 認識闆娘實拍介紹影片 -->
+    <section class="max-w-5xl mx-auto">
+      <div class="rounded-[32px] overflow-hidden border border-[#e5e7eb] bg-[#f5f5f5] shadow-sm">
+        <video
+          autoplay
+          muted
+          loop
+          playsinline
+          controls
+          preload="auto"
+          class="w-full aspect-video object-cover"
+        >
+          <source :src="assetUrl('/videos/owner-story.mp4')" type="video/mp4" />
+        </video>
+      </div>
     </section>
 
     <!-- 三大核心原則 -->

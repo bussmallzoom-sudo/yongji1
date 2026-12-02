@@ -332,10 +332,11 @@ const chatOpen = ref(false)
             muted
             loop
             playsinline
+            controls
             preload="auto"
             class="w-full max-h-[680px] object-cover"
           >
-            <source :src="assetUrl('/videos/hybrid-pan.mp4')" type="video/mp4" />
+            <source :src="assetUrl('/videos/brand-intro.mp4')" type="video/mp4" />
           </video>
         </div>
       </div>
