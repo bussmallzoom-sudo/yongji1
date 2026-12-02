@@ -8,15 +8,15 @@ const route = useRoute()
 const mobileMenuOpen = ref(false)
 const activeDropdown = ref(null)
 
-// 展示床款清單（名稱待確認後更新）
+// 展示床款清單（實拍主力床款）
 const navDropdowns = [
   {
     id: 'mattress',
     label: '主力床墊',
     items: [
-      { name: '01 精選展示床款', to: '/product/yongji-model-01', image: assetUrl('/images/milo.jpg') },
-      { name: '02 精選展示床款', to: '/product/yongji-model-02', image: assetUrl('/images/venus.jpg') },
-      { name: '03 精選展示床款', to: '/product/yongji-model-03', image: assetUrl('/images/sleep-elf.jpg') },
+      { name: '山景（新款實拍）', to: '/product/shan-jing', image: assetUrl('/images/bed-shanjing-01.jpg') },
+      { name: '布萊特（店裡最暢銷）', to: '/product/bright', image: assetUrl('/images/bed-bright-01.jpg') },
+      { name: '龍品（門市實拍）', to: '/product/long-pin', image: assetUrl('/images/bed-longpin-01.jpg') },
     ],
   },
 ]
@@ -184,16 +184,16 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown))
     <transition name="fade">
       <div v-if="mobileMenuOpen" class="lg:hidden bg-white border-b border-[#e5e7eb] px-4 py-4 space-y-2 shadow-lg">
         <RouterLink to="/shop" @click="closeMenus" class="block px-3 py-2 rounded-lg hover:bg-[#f5f5f5] text-sm text-[#4a7c59] font-medium">
-          全部展示床款
+          全部展示床款（9 款）
         </RouterLink>
-        <RouterLink to="/product/yongji-model-01" @click="closeMenus" class="block px-3 py-2 rounded-lg hover:bg-[#f5f5f5] text-sm">
-          01 精選展示床款
+        <RouterLink to="/product/shan-jing" @click="closeMenus" class="block px-3 py-2 rounded-lg hover:bg-[#f5f5f5] text-sm">
+          山景（NT$ 28,800）
         </RouterLink>
-        <RouterLink to="/product/yongji-model-02" @click="closeMenus" class="block px-3 py-2 rounded-lg hover:bg-[#f5f5f5] text-sm">
-          02 精選展示床款
+        <RouterLink to="/product/bright" @click="closeMenus" class="block px-3 py-2 rounded-lg hover:bg-[#f5f5f5] text-sm">
+          布萊特（NT$ 13,800）
         </RouterLink>
-        <RouterLink to="/product/yongji-model-03" @click="closeMenus" class="block px-3 py-2 rounded-lg hover:bg-[#f5f5f5] text-sm">
-          03 精選展示床款
+        <RouterLink to="/product/long-pin" @click="closeMenus" class="block px-3 py-2 rounded-lg hover:bg-[#f5f5f5] text-sm">
+          龍品（NT$ 14,800）
         </RouterLink>
         <RouterLink to="/about" @click="closeMenus" class="block px-3 py-2 rounded-lg hover:bg-[#f5f5f5] text-sm">
           認識闆娘

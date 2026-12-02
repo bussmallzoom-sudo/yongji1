@@ -123,7 +123,7 @@ const relatedProducts = computed(() =>
             class="flex-1 inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-full bg-[#4a7c59] hover:bg-[#3a6346] text-white text-sm font-bold transition-all"
           >
             <MessageCircle class="w-4 h-4" />
-            <span>LINE 問闆娘／預約試躺</span>
+            <span>LINE 問闆娘（h668899）</span>
           </a>
           <RouterLink
             to="/stores"
@@ -133,7 +133,10 @@ const relatedProducts = computed(() =>
           </RouterLink>
         </div>
 
-        <div class="bg-[#f5f5f5] rounded-2xl p-5 space-y-2.5 border border-[#e5e7eb]">
+        <div
+          v-if="product.highlights && product.highlights.length"
+          class="bg-[#f5f5f5] rounded-2xl p-5 space-y-2.5 border border-[#e5e7eb]"
+        >
           <div
             v-for="(item, idx) in product.highlights"
             :key="idx"
@@ -161,7 +164,7 @@ const relatedProducts = computed(() =>
       </div>
     </div>
 
-    <section class="mt-16 pt-12 border-t border-[#e5e7eb]">
+    <section v-if="product.specs && product.specs.length" class="mt-16 pt-12 border-t border-[#e5e7eb]">
       <h2 class="text-xl font-black text-[#3c3c3c] mb-6">床款說明與試躺重點</h2>
       <div class="bg-white rounded-3xl border border-[#e5e7eb] overflow-hidden">
         <div

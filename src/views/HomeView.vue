@@ -13,8 +13,8 @@ import {
 } from 'lucide-vue-next'
 import { PRODUCTS, LINE_URL, STORE_ADDRESS, STORE_PHONE_DISPLAY, assetUrl, formatNTD } from '../data/products'
 
-const mainMattress = PRODUCTS[0]
-const selectedVariant = ref(mainMattress.variants[1])
+const featuredModels = PRODUCTS.slice(0, 3)
+const selectedFeatured = ref(featuredModels[0])
 const shortlistProducts = PRODUCTS
 
 const springsTrack = ref(null)
@@ -25,36 +25,36 @@ function scrollTrack(trackEl, direction) {
   trackEl.scrollBy({ left: direction * 420, behavior: 'smooth' })
 }
 
-// 獨立筒與硬床睡感介紹（已移除未確認規格數字與法規禁用字）
+// 門市睡感與特色介紹（僅山景、布萊特提及獨立筒）
 const springCards = [
   {
     num: '01',
-    tag: '偏硬支撐',
-    title: '紮實挺拔、不易下陷',
-    desc: '適合習慣傳統硬床或喜歡翻身輕鬆好施力的人，躺下去整個人被穩穩托住。',
-    image: assetUrl('/images/milo.jpg'),
+    tag: '山景・28,800',
+    title: '硬式獨立筒・調溫面布',
+    desc: '新款「山景」結合硬式獨立筒、日本進口記憶膠與比利時乳膠，表層採用調溫面布。',
+    image: assetUrl('/images/bed-shanjing-01.jpg'),
     wide: true,
   },
   {
     num: '02',
-    tag: '均衡適中',
-    title: '貼合與支撐的平衡點',
-    desc: '不會過軟塌陷，也不會硬到壓迫肩膀，適合軟硬拿不定的人當作試躺基準。',
-    image: assetUrl('/images/venus.jpg'),
+    tag: '布萊特・13,800',
+    title: '店裡最暢銷・側邊加強封框',
+    desc: '新款「布萊特」採用硬式獨立筒、記憶膠與馬來西亞乳膠，並具備側邊加強封框設計。',
+    image: assetUrl('/images/bed-bright-01.jpg'),
   },
   {
     num: '03',
-    tag: '雙人低干擾',
-    title: '獨立受力・減少晃動',
-    desc: '每顆彈簧獨立受力，減少伴侶翻身或上下床時的彼此干擾。',
-    image: assetUrl('/images/sleep-elf.jpg'),
+    tag: '龍品・14,800',
+    title: '門市實拍展示床款',
+    desc: '永和中正店現場實拍展示中，歡迎到店親自試躺感受不同床款的差異。',
+    image: assetUrl('/images/bed-longpin-01.jpg'),
   },
   {
     num: '04',
     tag: '一對一試躺',
-    title: '滿足兩人不同軟硬需求',
-    desc: '夫妻兩人的睡感不同，可以一起到店用相同順序比較，找出彼此都舒服的交集。',
-    image: assetUrl('/images/store-showroom.png'),
+    title: '9 款床墊現場慢慢比較',
+    desc: '營業時間 11:00～20:00，沒有固定公休，歡迎直接來店，也可以先 LINE 詢問。',
+    image: assetUrl('/images/store-front.jpg'),
   },
 ]
 
@@ -65,33 +65,33 @@ const sensesCards = [
     tag: '先聊感受',
     title: '說說現在睡起來哪裡不習慣',
     desc: '不需要先背材質或硬度名詞！先告訴闆娘目前睡的床、常見睡姿與最在意的問題，從真實體感出發。',
-    image: assetUrl('/images/product-pillow.png'),
+    image: assetUrl('/images/store-wall.jpg'),
     wide: true,
   },
   {
     num: '02',
     tag: '縮小選項',
-    title: '先看三張，不用一次看三十張',
-    desc: '把複雜規格變成能感受的差異，先挑出三張門市展示床款示範比較節奏。',
-    image: assetUrl('/images/milo.jpg'),
+    title: '9 款精選床墊，快速找到方向',
+    desc: '從門市 9 款真實展示床款中縮小範圍，不盲目試躺，直接對比最適合你的幾張床。',
+    image: assetUrl('/images/bed-shanjing-02.jpg'),
   },
   {
     num: '03',
     tag: '慢慢試躺',
     title: '用同樣姿勢比較，再放心決定',
     desc: '材質會解釋、差異會陪你試；真正要留下的，是每天都願意躺回去的舒服感受。',
-    image: assetUrl('/images/store-showroom.png'),
+    image: assetUrl('/images/store-corner.jpg'),
   },
 ]
 
-// 常見問題（已修正法規用語並暫隱待闆娘確認之服務條款）
+// 常見問題
 const activeFaqTab = ref('到店前必看')
-const faqTabs = ['到店前必看', '硬床與支撐', '門市與試躺']
+const faqTabs = ['到店前必看', '床款與設計', '門市與試躺']
 const faqMap = {
   到店前必看: [
     {
       q: '01 第一次到店，要怎麼開始試躺？',
-      a: '可先用 LINE（h668899）告訴闆娘目前睡的床、常見睡姿、使用人數與最在意的問題，確認永和中正店與時段後，再到店從少量候選床款開始比較。',
+      a: '營業時間 11:00～20:00，沒有固定公休，歡迎直接來永和中正店！也可以先用 LINE（h668899）告訴闆娘目前睡的床、常見睡姿與在意的問題，再到店從少量候選床款開始比較。',
     },
     {
       q: '02 不知道自己喜歡硬床還是軟床，也可以問嗎？',
@@ -103,31 +103,27 @@ const faqMap = {
     },
     {
       q: '04 哪些床款目前可以試躺？',
-      a: '展示床與現貨可能調整，出發前請先透過 LINE（h668899）確認當期展示床款與可預約時段。',
+      a: '門市展示山景、布萊特、龍品、睡精靈、米羅、維納斯、奧斯卡、向日葵、漫波共 9 款床墊，歡迎直接來店或先透過 LINE（h668899）確認。',
     },
     {
-      q: '05 最新尺寸、價格與配送條件怎麼確認？',
-      a: '不同床款與尺寸的條件可能不同，價格以門市與 LINE 報價為準，請以 LINE 對話中提供的當期資料為準。',
+      q: '05 不同尺寸的價格怎麼確認？',
+      a: '網站上已標示各款參考價格，其他尺寸與細節歡迎直接到店詢問，或透過 LINE（h668899）向闆娘確認。',
     },
   ],
-  硬床與支撐: [
+  床款與設計: [
     {
-      q: 'Q. 獨立筒床墊有硬床嗎？',
-      a: '有的！永吉提供多款偏硬睡感的獨立筒床款，支撐紮實、不易下陷，歡迎來永和中正店實際試躺比較。',
+      q: 'Q. 有硬式獨立筒的床款嗎？',
+      a: '有的！新款「山景」（28,800）與店裡最暢銷的「布萊特」（13,800）皆採用硬式獨立筒，歡迎來永和中正店實際試躺比較兩款的差異。',
     },
     {
-      q: 'Q. 有適合孩子／青少年的偏硬床款嗎？',
-      a: '有的，我們有適合孩子與青少年睡感的偏硬床款，特色是偏硬、支撐紮實、不易下陷，建議帶孩子一起到店試躺感受。',
+      q: 'Q. 哪一款有側邊加強封框設計？',
+      a: '店裡最暢銷的新款「布萊特」（13,800）具備側邊加強封框設計，坐在床緣穿鞋或靠邊睡眠時都更穩固，歡迎到店親自坐坐看。',
     },
   ],
   門市與試躺: [
     {
-      q: 'Q. 獨立筒床墊床邊是不是很軟？坐在床邊會滑落嗎？',
-      a: '我們的展示床款都有加強床邊支撐，坐在床邊穿鞋或起身都很穩固安心、不易滑落，歡迎到店親自坐坐看。',
-    },
-    {
-      q: 'Q. 到店前需要先預約嗎？',
-      a: '建議先透過 LINE（h668899）或撥打 02-8941-4197 與闆娘確認時段，我們能預留充足時間一對一陪你比較，不急著推銷。',
+      q: 'Q. 需要先預約嗎？營業時間是什麼時候？',
+      a: '營業時間 11:00～20:00，沒有固定公休，歡迎直接來店，也可以先 LINE（h668899）詢問或撥打 02-8941-4197。',
     },
   ],
 }
@@ -151,7 +147,7 @@ const chatOpen = ref(false)
             睡感介紹
           </a>
           <a href="#edge" class="px-4 py-1.5 rounded-full border border-[#d1d5db] hover:border-[#4a7c59] bg-white text-xs text-[#3c3c3c] whitespace-nowrap transition-colors">
-            床邊支撐
+            布萊特側邊封框
           </a>
           <a href="#faq" class="px-4 py-1.5 rounded-full border border-[#d1d5db] hover:border-[#4a7c59] bg-white text-xs text-[#3c3c3c] whitespace-nowrap transition-colors">
             常見問題
@@ -198,23 +194,18 @@ const chatOpen = ref(false)
               to="/stores"
               class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white border border-[#d1d5db] hover:border-[#4a7c59] text-[#3c3c3c] text-sm font-bold transition-colors"
             >
-              預約到店試躺
+              門市位置與營業時間
             </RouterLink>
           </div>
         </div>
 
         <div class="lg:col-span-7">
           <div class="rounded-[32px] overflow-hidden border border-[#e5e7eb] bg-white shadow-sm aspect-16/10">
-            <video
-              autoplay
-              muted
-              loop
-              playsinline
-              preload="auto"
+            <img
+              :src="assetUrl('/images/owner-hero.jpg')"
+              alt="永吉床墊老闆娘於永和中正店歡迎您親自試躺"
               class="w-full h-full object-cover object-center"
-            >
-              <source :src="assetUrl('/videos/hero-loop.mp4')" type="video/mp4" />
-            </video>
+            />
           </div>
         </div>
       </div>
@@ -227,7 +218,7 @@ const chatOpen = ref(false)
           href="#collection"
           class="inline-block px-10 py-3 rounded-full bg-[#4a7c59] hover:bg-[#3a6346] text-white text-sm sm:text-base font-medium transition-colors"
         >
-          先看三張主力床
+          看看門市 9 款床墊
         </a>
 
         <div class="mt-12 sm:mt-16 grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-10">
@@ -302,7 +293,7 @@ const chatOpen = ref(false)
 
         <div v-reveal class="bg-white rounded-[40px] shadow-sm border border-[#e5e7eb]/60 px-6 py-10 sm:px-16 sm:py-16 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div class="lg:col-span-6">
-            <img :src="assetUrl('/images/store-showroom.png')" alt="永吉床墊永和中正店體驗空間" class="w-full aspect-4/3 object-cover rounded-3xl" />
+            <img :src="assetUrl('/images/store-front.jpg')" alt="永吉床墊永和中正店實拍空間" class="w-full aspect-4/3 object-cover rounded-3xl" />
           </div>
 
           <div class="lg:col-span-6 space-y-6 text-sm sm:text-[15px] text-[#3c3c3c] leading-[1.9] font-normal">
@@ -311,13 +302,13 @@ const chatOpen = ref(false)
               來永吉不用先背一堆材質或硬度名詞，只要把你現在睡得不習慣的地方說出來，我們陪你一步一步縮小範圍。
             </p>
             <p>
-              永吉床墊深耕台灣多年，堅持 <strong>誠信、專業、服務</strong>。<br />
+              永吉床墊 40 年，堅持 <strong>誠信、專業、服務</strong>。<br />
               每一張床墊皆以實品試躺體驗為主，不虛標、不誇大。
             </p>
             <p class="font-bold text-[#4a7c59] text-base">「不急著賣你，先陪你選對。」</p>
             <p>
               材質會解釋、差異會陪你試；真正要留下的，是每天都願意躺回去的感受。<br class="hidden sm:inline" />
-              先在線上跟闆娘聊聊需求（LINE：h668899），再預約到永和中正店安心慢慢躺。
+              營業時間 11:00～20:00，沒有固定公休，歡迎直接來永和中正店，也可以先透過 LINE（h668899）詢問。
             </p>
           </div>
         </div>
@@ -350,14 +341,14 @@ const chatOpen = ref(false)
       </div>
     </section>
 
-    <!-- SEC 4：睡感與獨立筒介紹（已拿掉淡色英文浮水印與未確認數字） -->
+    <!-- SEC 4：門市實拍主力睡感介紹 -->
     <section id="springs" class="scroll-mt-28 py-20 sm:py-28 bg-white overflow-hidden border-t border-[#f5f5f5]">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
-        <h2 class="text-3xl sm:text-4xl font-black text-[#4a7c59] tracking-wider">不同睡感與獨立筒選擇</h2>
-        <p class="text-base sm:text-lg font-medium text-[#3c3c3c]">偏硬、均衡或低干擾，親自躺過最準確。</p>
+        <h2 class="text-3xl sm:text-4xl font-black text-[#4a7c59] tracking-wider">不同睡感，親自躺過最準確</h2>
+        <p class="text-base sm:text-lg font-medium text-[#3c3c3c]">從新款山景、店裡最暢銷的布萊特，到門市 9 款真實展示床。</p>
         <p class="text-sm sm:text-base text-[#79726c] max-w-3xl mx-auto leading-[1.9]">
-          獨立筒每顆彈簧各別獨立受力，不會互相牽連、干擾性低，<br class="hidden sm:inline" />
-          滿足不同身材體型與雙人共眠對軟硬度的需求。
+          每個人身形與睡姿不同，到店裡直接躺過、比較材質與回彈手感，<br class="hidden sm:inline" />
+          才是最安心不踩雷的選床方式。
         </p>
       </div>
 
@@ -418,21 +409,21 @@ const chatOpen = ref(false)
       </div>
     </section>
 
-    <!-- SEC 6：床邊支撐結構 + 母女坐床沿共讀大圖 -->
+    <!-- SEC 6：店裡最暢銷「布萊特」專屬側邊加強封框 -->
     <section id="edge" v-reveal class="scroll-mt-28 py-20 sm:py-28 bg-white border-t border-[#f5f5f5]">
       <div class="w-full px-6 sm:px-12 lg:px-20">
         <div class="text-center max-w-2xl mx-auto mb-12 space-y-4">
-          <h2 class="text-3xl sm:text-4xl font-black text-[#4a7c59] tracking-wider">床邊支撐強化</h2>
-          <p class="text-base sm:text-lg font-medium text-[#3c3c3c]">坐在床邊也非常穩固安心，不易滑落。</p>
+          <h2 class="text-3xl sm:text-4xl font-black text-[#4a7c59] tracking-wider">布萊特・側邊加強封框</h2>
+          <p class="text-base sm:text-lg font-medium text-[#3c3c3c]">店裡最暢銷新款，硬式獨立筒＋記憶膠＋馬來西亞乳膠。</p>
           <p class="text-sm text-[#79726c] leading-relaxed">
-            重視床邊結構支撐，無論翻身睡到床邊，或坐在床沿陪孩子閱讀都很踏實。
+            只有「布萊特」（13,800）配備側邊加強封框結構，坐在床緣穿鞋或靠邊翻身都依然穩固踏實。
           </p>
         </div>
 
         <div class="mb-10 rounded-[32px] overflow-hidden border border-[#e5e7eb] bg-[#f5f5f5]">
           <img
-            :src="assetUrl('/images/edge-reading.png')"
-            alt="床邊支撐強化 坐床沿穩固不塌陷"
+            :src="assetUrl('/images/bed-bright-04.jpg')"
+            alt="布萊特 側邊加強封框實拍"
             class="w-full max-h-[620px] object-cover"
           />
         </div>
@@ -440,23 +431,23 @@ const chatOpen = ref(false)
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div class="bg-[#f5f5f5] rounded-[28px] p-8 space-y-3">
             <span class="text-xs font-bold text-[#4a7c59]">01</span>
-            <h3 class="text-xl font-bold text-[#3c3c3c]">翻身到床邊也平穩</h3>
+            <h3 class="text-xl font-bold text-[#3c3c3c]">硬式獨立筒</h3>
             <p class="text-sm text-[#79726c] leading-relaxed">
-              床沿支撐全面強化，睡到床邊依然平穩踏實，不用擔心滾落或邊緣下陷。
+              支撐紮實穩定，提供日常仰睡與側睡都好翻身的承托感。
             </p>
           </div>
           <div class="bg-[#f5f5f5] rounded-[28px] p-8 space-y-3">
             <span class="text-xs font-bold text-[#4a7c59]">02</span>
-            <h3 class="text-xl font-bold text-[#3c3c3c]">親子共讀好坐不滑落</h3>
+            <h3 class="text-xl font-bold text-[#3c3c3c]">記憶膠＋馬來西亞乳膠</h3>
             <p class="text-sm text-[#79726c] leading-relaxed">
-              孩子坐在床邊穿衣或看繪本，床緣穩固支撐，安全又舒適。
+              兼具記憶膠的貼合感與馬來西亞乳膠的彈性，躺起來更舒適服貼。
             </p>
           </div>
           <div class="bg-[#f5f5f5] rounded-[28px] p-8 space-y-3">
             <span class="text-xs font-bold text-[#4a7c59]">03</span>
-            <h3 class="text-xl font-bold text-[#3c3c3c]">起身施力更輕鬆</h3>
+            <h3 class="text-xl font-bold text-[#3c3c3c]">側邊加強封框</h3>
             <p class="text-sm text-[#79726c] leading-relaxed">
-              長輩早上起床先坐在床緣時有足夠支撐力，起身更加穩定安心。
+              布萊特專屬的側邊加強封框設計，坐在床緣穿鞋或起身更加穩定安心。
             </p>
           </div>
         </div>
@@ -484,7 +475,7 @@ const chatOpen = ref(false)
             </div>
             <div>
               <h3 class="text-base sm:text-lg font-bold text-[#3c3c3c]">LINE 問闆娘縮小範圍</h3>
-              <p class="text-xs sm:text-sm text-[#79726c] mt-1">先用 LINE（h668899）說需求確認時段，不急著推銷。</p>
+              <p class="text-xs sm:text-sm text-[#79726c] mt-1">營業時間 11:00～20:00，歡迎直接來店，也可以先 LINE（h668899）詢問。</p>
             </div>
           </a>
 
@@ -531,38 +522,41 @@ const chatOpen = ref(false)
     <section id="pricing" v-reveal class="py-20 sm:py-28 bg-white">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center space-y-2 mb-12">
-          <h2 class="text-3xl sm:text-4xl font-black text-[#4a7c59] tracking-wider">常見尺寸與報價諮詢</h2>
-          <p class="text-sm sm:text-base text-[#79726c]">尺寸和當期優惠，歡迎 LINE 問闆娘</p>
+          <h2 class="text-3xl sm:text-4xl font-black text-[#4a7c59] tracking-wider">門市實拍主力款・價格透明</h2>
+          <p class="text-sm sm:text-base text-[#79726c]">直接切換山景、布萊特、龍品看實拍與價格，其他尺寸歡迎 LINE 問闆娘</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center bg-[#f5f5f5] rounded-[36px] p-6 sm:p-10">
           <div class="md:col-span-6">
-            <img :src="assetUrl('/images/milo.jpg')" alt="永吉精選展示床墊" class="w-full aspect-4/3 object-cover rounded-3xl bg-white" />
+            <img :src="selectedFeatured.images[0]" :alt="selectedFeatured.name" class="w-full aspect-4/3 object-cover rounded-3xl bg-white" />
           </div>
 
           <div class="md:col-span-6 space-y-6">
             <div>
-              <h3 class="text-2xl font-black text-[#3c3c3c]">{{ mainMattress.name }}</h3>
-              <p class="text-xs sm:text-sm text-[#79726c] mt-1">{{ mainMattress.subtitle }}</p>
+              <span v-if="selectedFeatured.badge" class="inline-block px-3 py-1 rounded-full bg-[#eef5f0] text-[#4a7c59] text-xs font-bold mb-2">
+                {{ selectedFeatured.badge }}
+              </span>
+              <h3 class="text-2xl font-black text-[#3c3c3c]">{{ selectedFeatured.name }}</h3>
+              <p class="text-xs sm:text-sm text-[#79726c] mt-1">{{ selectedFeatured.subtitle }}</p>
             </div>
 
-            <div class="grid grid-cols-2 gap-2.5">
+            <div class="grid grid-cols-3 gap-2.5">
               <button
-                v-for="v in mainMattress.variants"
-                :key="v.id"
-                @click="selectedVariant = v"
+                v-for="item in featuredModels"
+                :key="item.id"
+                @click="selectedFeatured = item"
                 class="p-3 rounded-2xl border text-left transition-all cursor-pointer"
-                :class="selectedVariant.id === v.id ? 'bg-white border-[#4a7c59] ring-2 ring-[#4a7c59]/30' : 'bg-white/60 border-transparent hover:bg-white'"
+                :class="selectedFeatured.id === item.id ? 'bg-white border-[#4a7c59] ring-2 ring-[#4a7c59]/30' : 'bg-white/60 border-transparent hover:bg-white'"
               >
-                <div class="text-xs font-bold text-[#3c3c3c]">{{ v.name }}</div>
-                <div class="text-[11px] text-[#79726c] mt-0.5">{{ v.size }}</div>
+                <div class="text-xs font-bold text-[#3c3c3c]">{{ item.name }}</div>
+                <div class="text-[11px] text-[#4a7c59] font-bold mt-0.5">{{ formatNTD(item.price) }}</div>
               </button>
             </div>
 
             <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#e5e7eb]">
               <div>
-                <span class="text-xs text-[#79726c] block">報價說明</span>
-                <span class="text-base sm:text-lg font-black text-[#4a7c59]">{{ formatNTD(selectedVariant.price) }}</span>
+                <span class="text-xs text-[#79726c] block">門市展示價格</span>
+                <span class="text-xl sm:text-2xl font-black text-[#4a7c59]">{{ formatNTD(selectedFeatured.price) }}</span>
               </div>
 
               <a
@@ -579,8 +573,8 @@ const chatOpen = ref(false)
             <div class="flex flex-wrap gap-4 text-xs text-[#79726c]">
               <span class="inline-flex items-center gap-1"><Check class="w-3.5 h-3.5 text-[#4a7c59]" /> 永和中正店現場試躺</span>
               <span class="inline-flex items-center gap-1"><Check class="w-3.5 h-3.5 text-[#4a7c59]" /> 闆娘一對一協助選床</span>
-              <RouterLink to="/product/yongji-model-01" class="text-[#4a7c59] hover:underline font-medium">
-                查看詳細說明 ›
+              <RouterLink :to="`/product/${selectedFeatured.slug}`" class="text-[#4a7c59] hover:underline font-medium">
+                查看 {{ selectedFeatured.name }} 介紹 ›
               </RouterLink>
             </div>
           </div>
@@ -588,18 +582,18 @@ const chatOpen = ref(false)
       </div>
     </section>
 
-    <!-- SEC 8：Collection 先看三張展示床款 -->
+    <!-- SEC 8：Collection 門市 9 款展示床款 -->
     <section id="collection" class="scroll-mt-28 py-16 sm:py-24 bg-[#F5F5F5]">
       <div class="w-full px-6 sm:px-12 lg:px-20">
         <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
           <h2 class="px-2 text-2xl sm:text-4xl font-black text-[#4a7c59] tracking-wider leading-snug">
-            先看三張主力，不用一次看三十張
+            門市 9 款真實展示床款
           </h2>
           <p class="text-xs sm:text-sm text-[#79726c]">
-            實際展示床款與價格以永和中正店及 LINE（h668899）報價為準，歡迎先聊聊再試躺
+            營業時間 11:00～20:00，沒有固定公休，歡迎直接來店試躺比較，也可以先 LINE（h668899）詢問
           </p>
           <RouterLink to="/shop" class="inline-block px-6 py-2 rounded-full bg-[#4a7c59] hover:bg-[#3a6346] text-white text-xs font-bold transition-colors">
-            瀏覽展示床款
+            瀏覽全部 9 款床墊
           </RouterLink>
         </div>
 
@@ -616,7 +610,7 @@ const chatOpen = ref(false)
               <div class="p-6 pb-3 space-y-2">
                 <div class="flex items-center justify-between gap-2">
                   <span class="text-xs font-bold text-[#4a7c59]">{{ item.badge || item.firmness }}</span>
-                  <span class="text-[11px] font-medium text-[#79726c]">{{ formatNTD(item.basePrice) }}</span>
+                  <span class="text-sm font-black text-[#4a7c59]">{{ formatNTD(item.price) }}</span>
                 </div>
                 <h3 class="text-lg font-bold text-[#3c3c3c] group-hover:text-[#4a7c59] transition-colors">{{ item.name }}</h3>
                 <p class="text-xs text-[#79726c] line-clamp-2">{{ item.subtitle }}</p>

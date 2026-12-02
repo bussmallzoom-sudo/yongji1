@@ -13,7 +13,7 @@ import { LINE_URL, STORE_ADDRESS, STORE_MAP_URL, STORE_PHONE_DISPLAY, STORE_PHON
         <div class="col-span-2 md:col-span-4 space-y-3">
           <div class="text-lg font-bold tracking-tight text-[#3c3c3c]">永吉床墊 YGBED</div>
           <p class="text-xs sm:text-sm text-[#79726c] leading-relaxed max-w-xs">
-            永吉床墊永和中正店，以「誠信、專業、服務」為核心，闆娘一對一陪你選床，到店實際試躺再決定。
+            永吉床墊 40 年・永和中正店，以「誠信、專業、服務」為核心，闆娘一對一陪你選床，到店實際試躺再決定。
           </p>
         </div>
 
@@ -21,9 +21,10 @@ import { LINE_URL, STORE_ADDRESS, STORE_MAP_URL, STORE_PHONE_DISPLAY, STORE_PHON
         <div class="col-span-1 md:col-span-2 space-y-2.5 text-sm">
           <div class="font-bold text-[#3c3c3c]">展示床款</div>
           <ul class="space-y-2 text-xs sm:text-sm text-[#79726c]">
-            <li><RouterLink to="/product/yongji-model-01" class="hover:text-[#4a7c59]">01 精選展示床款</RouterLink></li>
-            <li><RouterLink to="/product/yongji-model-02" class="hover:text-[#4a7c59]">02 精選展示床款</RouterLink></li>
-            <li><RouterLink to="/product/yongji-model-03" class="hover:text-[#4a7c59]">03 精選展示床款</RouterLink></li>
+            <li><RouterLink to="/product/shan-jing" class="hover:text-[#4a7c59]">山景（NT$ 28,800）</RouterLink></li>
+            <li><RouterLink to="/product/bright" class="hover:text-[#4a7c59]">布萊特（NT$ 13,800）</RouterLink></li>
+            <li><RouterLink to="/product/long-pin" class="hover:text-[#4a7c59]">龍品（NT$ 14,800）</RouterLink></li>
+            <li><RouterLink to="/shop" class="hover:text-[#4a7c59]">全部 9 款床墊 →</RouterLink></li>
           </ul>
         </div>
 

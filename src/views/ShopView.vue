@@ -7,9 +7,9 @@ import ProductCard from '../components/ProductCard.vue'
   <div class="w-full px-6 sm:px-12 lg:px-20 py-12 bg-white">
     <div class="bg-[#f5f5f5] rounded-3xl p-8 sm:p-10 mb-10 border border-[#e5e7eb]">
       <span class="text-xs font-bold tracking-widest text-[#4a7c59]">YGBED SHOWROOM</span>
-      <h1 class="text-3xl sm:text-4xl font-black text-[#3c3c3c] mt-1">永吉床墊・展示床款一覽</h1>
+      <h1 class="text-3xl sm:text-4xl font-black text-[#3c3c3c] mt-1">永吉床墊・門市 9 款展示床款</h1>
       <p class="text-sm text-[#79726c] mt-2">
-        先看三張主力床款示範比較節奏；實際展示與當期報價，歡迎透過 LINE（h668899）詢問闆娘或預約永和中正店試躺。
+        營業時間 11:00～20:00，沒有固定公休，歡迎直接來永和中正店試躺比較，也可以先透過 LINE（h668899）詢問闆娘。
       </p>
     </div>
 

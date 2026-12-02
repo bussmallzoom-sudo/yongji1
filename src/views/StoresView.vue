@@ -1,29 +1,6 @@
 <script setup>
-import { ref } from 'vue'
-import { MapPin, Clock, Phone, CheckCircle2, X, Calendar } from 'lucide-vue-next'
+import { MapPin, Clock, Phone, MessageCircle } from 'lucide-vue-next'
 import { LINE_URL, STORE_MAP_URL, STORE_PHONE_TEL, STORES } from '../data/products'
-
-const bookingStore = ref(null)
-const bookingName = ref('')
-const bookingDate = ref('')
-const bookingSuccess = ref(false)
-
-function openBooking(store) {
-  bookingStore.value = store
-  bookingSuccess.value = false
-}
-
-function submitBooking() {
-  if (!bookingName.value.trim() || !bookingDate.value) return
-  bookingSuccess.value = true
-}
-
-function closeBooking() {
-  bookingStore.value = null
-  bookingName.value = ''
-  bookingDate.value = ''
-  bookingSuccess.value = false
-}
 </script>
 
 <template>
@@ -33,7 +10,7 @@ function closeBooking() {
       <span class="text-xs font-bold tracking-widest text-[#4a7c59] uppercase">CONTACT & SHOWROOM</span>
       <h1 class="text-3xl sm:text-4xl font-black text-[#3c3c3c] mt-1">聯絡我們・永和中正店</h1>
       <p class="text-sm text-[#79726c] mt-2">
-        床墊沒有絕對的好壞，只有適不適合！歡迎先透過電話或 LINE（h668899）詢問闆娘，再來永和中正店慢慢試躺比較。
+        床墊沒有絕對的好壞，只有適不適合！營業時間 11:00～20:00，沒有固定公休，歡迎直接來店試躺，也可以先透過電話或 LINE（h668899）詢問闆娘。
       </p>
     </div>
 
@@ -60,8 +37,8 @@ function closeBooking() {
                 <MapPin class="w-4 h-4 text-[#4a7c59] shrink-0 mt-0.5" />
                 <span>{{ store.address }}</span>
               </div>
-              <div class="flex items-center gap-2">
-                <Clock class="w-4 h-4 text-[#4a7c59] shrink-0" />
+              <div class="flex items-start gap-2">
+                <Clock class="w-4 h-4 text-[#4a7c59] shrink-0 mt-0.5" />
                 <span>{{ store.hours }}</span>
               </div>
               <div class="flex items-center gap-2">
@@ -86,9 +63,10 @@ function closeBooking() {
               :href="LINE_URL"
               target="_blank"
               rel="noopener"
-              class="flex-1 text-center py-3 px-4 rounded-full bg-[#4a7c59] hover:bg-[#3a6346] text-white text-sm font-bold transition-colors"
+              class="flex-1 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-full bg-[#4a7c59] hover:bg-[#3a6346] text-white text-sm font-bold transition-colors"
             >
-              LINE 預約試躺
+              <MessageCircle class="w-4 h-4" />
+              <span>LINE 詢問／預約（h668899）</span>
             </a>
             <a
               :href="STORE_MAP_URL"
@@ -98,85 +76,9 @@ function closeBooking() {
             >
               Google 地圖
             </a>
-            <button
-              @click="openBooking(store)"
-              class="w-full py-2.5 px-4 rounded-full border border-[#e5e7eb] hover:border-[#4a7c59] text-[#79726c] hover:text-[#4a7c59] text-xs font-bold transition-colors cursor-pointer"
-            >
-              站內模擬預約表單
-            </button>
           </div>
         </div>
       </article>
     </div>
-
-    <!-- 預約彈窗 -->
-    <transition name="fade">
-      <div
-        v-if="bookingStore"
-        class="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4"
-      >
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative space-y-5">
-          <button
-            @click="closeBooking"
-            class="absolute top-5 right-5 p-1.5 rounded-full hover:bg-[#f5f5f5] text-[#79726c] cursor-pointer"
-          >
-            <X class="w-5 h-5" />
-          </button>
-
-          <div v-if="bookingSuccess" class="text-center py-6 space-y-3">
-            <CheckCircle2 class="w-12 h-12 text-[#4a7c59] mx-auto" />
-            <h3 class="text-xl font-bold text-[#3c3c3c]">預約成功（模擬）！</h3>
-            <p class="text-sm text-[#79726c]">
-              已為 <strong>{{ bookingName }}</strong> 保留 {{ bookingDate }} 於
-              <strong>{{ bookingStore.name }}</strong> 的試躺時段。
-            </p>
-            <button
-              @click="closeBooking"
-              class="mt-2 px-6 py-2.5 rounded-full bg-[#4a7c59] text-white text-sm font-bold cursor-pointer"
-            >
-              完成
-            </button>
-          </div>
-
-          <template v-else>
-            <div>
-              <div class="inline-flex items-center gap-1.5 text-xs font-bold text-[#4a7c59]">
-                <Calendar class="w-4 h-4" /> 線上預約試躺
-              </div>
-              <h3 class="text-xl font-bold text-[#3c3c3c] mt-1">{{ bookingStore.name }}</h3>
-              <p class="text-xs text-[#79726c] mt-1">{{ bookingStore.address }}</p>
-            </div>
-
-            <form @submit.prevent="submitBooking" class="space-y-3">
-              <div>
-                <label class="block text-xs font-bold text-[#3c3c3c] mb-1">您的姓名</label>
-                <input
-                  v-model="bookingName"
-                  type="text"
-                  required
-                  placeholder="請輸入姓名"
-                  class="w-full px-3.5 py-2.5 rounded-xl border border-[#e5e7eb] text-sm focus:outline-none focus:border-[#4a7c59]"
-                />
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-[#3c3c3c] mb-1">期望參觀日期</label>
-                <input
-                  v-model="bookingDate"
-                  type="date"
-                  required
-                  class="w-full px-3.5 py-2.5 rounded-xl border border-[#e5e7eb] text-sm focus:outline-none focus:border-[#4a7c59]"
-                />
-              </div>
-              <button
-                type="submit"
-                class="w-full py-3 rounded-full bg-[#4a7c59] hover:bg-[#3a6346] text-white text-sm font-bold transition-colors cursor-pointer"
-              >
-                確認送出預約
-              </button>
-            </form>
-          </template>
-        </div>
-      </div>
-    </transition>
   </div>
 </template>

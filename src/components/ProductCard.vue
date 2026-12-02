@@ -46,7 +46,7 @@ defineProps({
       </div>
 
       <div class="pt-3 border-t border-[#f5f5f5] flex flex-wrap items-center justify-between gap-2">
-        <span class="text-xs font-bold text-[#4a7c59]">{{ formatNTD(product.basePrice) }}</span>
+        <span class="text-sm font-black text-[#4a7c59]">{{ formatNTD(product.price) }}</span>
 
         <div class="flex items-center gap-2">
           <a
